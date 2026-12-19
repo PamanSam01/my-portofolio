@@ -16,6 +16,10 @@
     scroll-behavior: smooth;
   }
 
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
   html, body {
     background-color: var(--color-paper);
     color: var(--color-ink);

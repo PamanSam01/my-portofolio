@@ -4,8 +4,7 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { socials } from "@/lib/data";
 
 export function Footer() {
-  const { lang } = useLanguage();
-  const isId = lang === "id";
+  useLanguage();
 
   return (
     <footer className="overflow-hidden bg-[#161410] text-[#f3efe6]">
@@ -28,9 +27,6 @@ export function Footer() {
               </a>
             ))}
           </nav>
-          <p className="hidden font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/55 lg:block">
-            {isId ? "Dibuat dengan film asli, bukan template" : "Real films, no template"}
-          </p>
         </div>
       </div>
       <p
