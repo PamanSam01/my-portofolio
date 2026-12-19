@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play, ArrowUpRight, Plus } from "lucide-react";
+import { Play, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { aiFilms } from "@/lib/data";
 
@@ -157,45 +157,11 @@ export function AiFilm() {
           </div>
         </div>
 
-        {/* Nova editorial table */}
-        <div className="mt-20 hidden md:block">
-          <div className="grid grid-cols-12 gap-6 pb-3 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#111110]/60">
-            <span className="col-span-1">No.</span>
-            <span className="col-span-4">{isId ? "Judul" : "Title"}</span>
-            <span className="col-span-3">{isId ? "Kategori" : "Category"}</span>
-            <span className="col-span-3">Venue</span>
-            <span className="col-span-1 text-right">Link</span>
-          </div>
-          {aiFilms.map((f, i) => (
-            <a
-              key={f.id}
-              href={f.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group grid grid-cols-12 items-baseline gap-6 border-t border-[#111110]/12 py-4 last:border-b"
-            >
-              <span className="col-span-1 font-mono-label text-[11px] tracking-[0.18em] text-[#111110]/60">
-                {String(i + 1).padStart(3, "0")}
-              </span>
-              <span className="font-serif-display col-span-4 text-lg font-semibold group-hover:text-[#e63312]">
-                {f.title}
-              </span>
-              <span className="col-span-3 text-sm text-[#111110]/65">
-                {f.category[isId ? "id" : "en"]}
-              </span>
-              <span className="col-span-3 text-sm text-[#111110]/65">{f.venue}</span>
-              <span className="col-span-1 flex justify-end text-[#111110]/60 group-hover:text-[#e63312]">
-                <Plus className="h-4 w-4" />
-              </span>
-            </a>
-          ))}
-        </div>
-
         <a
           href="https://www.youtube.com/@Mrsamweb3"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#111110] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#e63312]"
+          className="mt-14 inline-flex items-center gap-2 rounded-full bg-[#111110] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#e63312]"
         >
           youtube.com/@Mrsamweb3
           <ArrowUpRight className="h-4 w-4" />
