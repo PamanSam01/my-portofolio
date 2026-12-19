@@ -30,7 +30,7 @@ export function Hero() {
   const isId = lang === "id";
 
   return (
-    <section id="home" className="bg-[#e63312] px-3 pb-3 pt-[5.5rem] sm:px-5 sm:pb-5">
+    <section id="home" className="bg-[#e63312] px-3 pb-3 pt-[5.25rem] sm:px-5 sm:pb-5">
       <div className="mx-auto max-w-[1500px]">
         <div className="flex items-baseline justify-between px-2 pb-3 text-black">
           <p className="font-mono-label text-[11px] font-medium uppercase tracking-[0.22em]">
@@ -68,23 +68,23 @@ export function Hero() {
             })}
           </svg>
 
-          <div className="relative grid gap-10 px-6 pb-10 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-12 lg:gap-6 lg:pb-16">
+          <div className="relative grid gap-10 px-6 pb-8 pt-10 sm:px-12 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pb-12">
             <div className="lg:col-span-7 lg:pr-6">
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
                 Mr SamWeb3 · @MrSamweb3
               </p>
-              <h1 className="font-serif-display mt-5 text-[13.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[6.2rem]">
+              <h1 className="font-serif-display mt-5 text-[13.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[5.6rem]">
                 {isId ? (
                   <>
                     Film pendek AI
                     <br />
-                    yang terasa <span className="text-[#e63312]">nyata</span>
+                    yang terasa{" "}<span className="text-[#e63312]">nyata</span>
                   </>
                 ) : (
                   <>
                     AI short films
                     <br />
-                    that feel <span className="text-[#e63312]">real</span>
+                    that feel{" "}<span className="text-[#e63312]">real</span>
                   </>
                 )}
               </h1>
@@ -138,7 +138,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 lg:-mt-24 lg:max-w-3xl">
+          <div className="relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 lg:-mt-20 lg:max-w-3xl">
             {proofCards.map((card) => (
               <div
                 key={card.title ?? card.titleEn}

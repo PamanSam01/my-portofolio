@@ -108,7 +108,7 @@ export function AiFilm() {
                   key={film.id}
                   src={thumb}
                   alt={`Still from ${film.title}`}
-                  className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="film-still aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   onError={(e) => {
                     const img = e.target as HTMLImageElement;
                     if (!img.src.includes("hqdefault")) {
@@ -159,7 +159,7 @@ export function AiFilm() {
 
         {/* Nova editorial table */}
         <div className="mt-20 hidden md:block">
-          <div className="grid grid-cols-12 gap-6 pb-3 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#111110]/45">
+          <div className="grid grid-cols-12 gap-6 pb-3 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#111110]/60">
             <span className="col-span-1">No.</span>
             <span className="col-span-4">{isId ? "Judul" : "Title"}</span>
             <span className="col-span-3">{isId ? "Kategori" : "Category"}</span>
@@ -174,7 +174,7 @@ export function AiFilm() {
               rel="noopener noreferrer"
               className="group grid grid-cols-12 items-baseline gap-6 border-t border-[#111110]/12 py-4 last:border-b"
             >
-              <span className="col-span-1 font-mono-label text-[11px] tracking-[0.18em] text-[#111110]/45">
+              <span className="col-span-1 font-mono-label text-[11px] tracking-[0.18em] text-[#111110]/60">
                 {String(i + 1).padStart(3, "0")}
               </span>
               <span className="font-serif-display col-span-4 text-lg font-semibold group-hover:text-[#e63312]">
@@ -184,7 +184,7 @@ export function AiFilm() {
                 {f.category[isId ? "id" : "en"]}
               </span>
               <span className="col-span-3 text-sm text-[#111110]/65">{f.venue}</span>
-              <span className="col-span-1 flex justify-end text-[#111110]/45 group-hover:text-[#e63312]">
+              <span className="col-span-1 flex justify-end text-[#111110]/60 group-hover:text-[#e63312]">
                 <Plus className="h-4 w-4" />
               </span>
             </a>

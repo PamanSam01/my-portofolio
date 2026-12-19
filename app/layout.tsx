@@ -7,6 +7,18 @@ export const metadata: Metadata = {
   title: "Mr SamWeb3 (Ferdy Afrizal) — AI Short Films",
   description:
     "AI short films by Ferdy Afrizal (Mr SamWeb3), Indonesia. Four approved Chroma Awards Season 2 submissions, spec ads, music videos, and Web3 products.",
+  openGraph: {
+    title: "Mr SamWeb3 (Ferdy Afrizal) — AI Short Films",
+    description:
+      "Four approved Chroma Awards Season 2 submissions. AI short films, spec ads, and music videos from Indonesia.",
+    type: "website",
+    images: ["https://i.ytimg.com/vi/6U7qCs5gvD4/maxresdefault.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mr SamWeb3 (Ferdy Afrizal) — AI Short Films",
+    images: ["https://i.ytimg.com/vi/6U7qCs5gvD4/maxresdefault.jpg"],
+  },
 };
 
 export default function RootLayout({

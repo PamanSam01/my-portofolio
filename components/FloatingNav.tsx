@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LanguageToggle } from "./LanguageToggle";
@@ -16,6 +16,23 @@ const links = [
 export function FloatingNav() {
   const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("films");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    for (const link of links) {
+      const el = document.getElementById(link.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, []);
   const isId = lang === "id";
 
   return (
@@ -29,12 +46,12 @@ export function FloatingNav() {
         </a>
 
         <nav className="hidden items-center gap-1 rounded-full bg-[#1c1c1a]/90 p-1.5 backdrop-blur md:flex">
-          {links.map((link, i) => (
+          {links.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-                i === 0
+                active === link.id
                   ? "bg-[#e63312] text-white"
                   : "text-white/75 hover:bg-white/10 hover:text-white"
               }`}
