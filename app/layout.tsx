@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
-import { IntroProvider } from "@/components/intro/IntroContext";
-import { CinematicOverlay } from "@/components/CinematicOverlay";
 
 export const metadata: Metadata = {
   title: "Mr SamWeb3 (Ferdy Afrizal) | AI Filmmaker • Web3 Developer • AI Builder",
@@ -26,13 +24,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body bg-[#0a0607] text-[#f7f3ea] selection:bg-[#ff3838] selection:text-white">
-        <LanguageProvider>
-          <IntroProvider>
-            <CinematicOverlay />
-            {children}
-          </IntroProvider>
-        </LanguageProvider>
+      <body className="font-body bg-[#0e0d0c] text-[#f2efe9]">
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

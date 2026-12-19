@@ -284,8 +284,8 @@ export const aiFilms = [
     venue: "Chroma Awards Season 2",
     status: { en: "Approved submission", id: "Submission disetujui" },
     description: {
-      en: "Character-locked AI short film entered in the Film & TV category, paired with a behind-the-scenes breakdown of the production process.",
-      id: "Film pendek AI dengan karakter terkunci untuk kategori Film & TV, dilengkapi breakdown behind-the-scenes proses produksinya.",
+      en: "Sci-fi short film. The breakdown shows the 3D previs and how character continuity was held across shots.",
+      id: "Film pendek sci-fi. Breakdown-nya menunjukkan 3D previs dan cara menjaga kontinuitas karakter antar-shot.",
     },
     tags: ["AI FILM", "CHROMA AWARDS", "CHARACTER LOCK", "BTS BREAKDOWN"],
     url: "https://www.youtube.com/watch?v=6U7qCs5gvD4",
@@ -300,8 +300,8 @@ export const aiFilms = [
     venue: "Chroma Awards Season 2",
     status: { en: "Approved submission", id: "Submission disetujui" },
     description: {
-      en: "Luxury spec commercial built around a single sonic idea: turning the volume of the world down. Entered in the Ad category with its own making-of breakdown.",
-      id: "Spec commercial mewah yang dibangun dari satu ide sonik: menurunkan volume dunia. Masuk kategori Ad dengan breakdown making-of tersendiri.",
+      en: "Luxury noise-cancelling spec ad: what happens when you turn the volume of the world down. Making-of covers the character lock and the vacuum-silence sound design.",
+      id: "Spec ad headphone noise-cancelling mewah: apa yang terjadi saat volume dunia diturunkan. Making-of-nya membahas character lock dan desain suara keheningan vakum.",
     },
     tags: ["SPEC AD", "CHROMA AWARDS", "SOUND DESIGN", "MAKING OF"],
     url: "https://www.youtube.com/watch?v=JpFpe-Z6mdk",
