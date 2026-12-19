@@ -28,30 +28,30 @@ export function About() {
   const isId = lang === "id";
 
   return (
-    <section id="about" className="bg-[#161410] text-[#f3efe6]">
-      <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-32">
-        <p className="border-b border-[#f3efe6]/15 pb-4 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/60">
+    <section id="about" className="bg-[#0a0a09] text-[#f7f7f4]">
+      <div className="mx-auto max-w-[1500px] px-5 py-20 sm:px-10 sm:py-32">
+        <p className="border-b border-white/12 pb-4 font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/50">
           02 — {isId ? "Tentang" : "About"}
         </p>
 
-        <p className="font-serif-display mt-12 max-w-4xl text-3xl font-light leading-[1.25] sm:mt-16 sm:text-5xl">
+        <p className="font-serif-display mt-12 max-w-4xl text-3xl font-bold leading-[1.12] tracking-[-0.02em] sm:mt-16 sm:text-5xl">
           {isId ? (
             <>
               Dulu saya memperbaiki mesin. Sekarang saya{" "}
-              <span className="italic text-[#d96a55]">menyutradarai karakter</span>{" "}
+              <span className="text-[#e63312]">menyutradarai karakter</span>{" "}
               yang tidak pernah ada.
             </>
           ) : (
             <>
               I used to fix engines. Now I{" "}
-              <span className="italic text-[#d96a55]">direct characters</span> who
+              <span className="text-[#e63312]">direct characters</span> who
               never existed.
             </>
           )}
         </p>
 
         <div className="mt-14 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-5 text-base leading-relaxed text-[#f3efe6]/80 lg:col-span-7 lg:pr-10">
+          <div className="space-y-5 text-base leading-relaxed text-white/75 lg:col-span-7 lg:pr-10">
             {isId ? (
               <>
                 <p>
@@ -98,19 +98,19 @@ export function About() {
           </div>
 
           <div className="space-y-10 lg:col-span-5">
-            <div className="border-t border-[#f3efe6]/15 pt-5">
-              <h3 className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/50">
+            <div className="border-t border-white/12 pt-5">
+              <h3 className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/45">
                 Film
               </h3>
-              <p className="font-serif-display mt-3 text-xl italic leading-relaxed text-[#f3efe6]/90">
+              <p className="mt-3 text-base leading-relaxed text-white/85">
                 {filmTools.join(" · ")}
               </p>
             </div>
-            <div className="border-t border-[#f3efe6]/15 pt-5">
-              <h3 className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/50">
+            <div className="border-t border-white/12 pt-5">
+              <h3 className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/45">
                 Engineering
               </h3>
-              <p className="font-serif-display mt-3 text-xl italic leading-relaxed text-[#f3efe6]/90">
+              <p className="mt-3 text-base leading-relaxed text-white/85">
                 {buildTools.join(" · ")}
               </p>
             </div>

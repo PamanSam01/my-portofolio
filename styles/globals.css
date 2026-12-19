@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-serif: 'Inter Tight', 'Inter', system-ui, sans-serif;
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-    --color-paper: #f3efe6;
-    --color-ink: #161410;
-    --color-blood: #b63a2a;
+    --color-paper: #0a0a09;
+    --color-ink: #f7f7f4;
+    --color-blood: #e63312;
   }
 
   html {
@@ -32,7 +32,7 @@
 
   ::selection {
     background: var(--color-blood);
-    color: #f3efe6;
+    color: #ffffff;
   }
 }
 

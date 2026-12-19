@@ -7,11 +7,11 @@ export function Footer() {
   useLanguage();
 
   return (
-    <footer className="overflow-hidden bg-[#161410] text-[#f3efe6]">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-[#f3efe6]/15 py-8">
-          <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/55">
-            © {new Date().getFullYear()} Ferdy Afrizal · Indonesia
+    <footer className="overflow-hidden bg-[#050d3d] text-white">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-white/15 py-8">
+          <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
+            © {new Date().getFullYear()} Ferdy Afrizal / Mr SamWeb3 / Indonesia
           </p>
           <nav className="flex flex-wrap gap-x-7 gap-y-2">
             {socials.map(({ label, href }) => (
@@ -21,7 +21,7 @@ export function Footer() {
                 {...(href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#f3efe6]/70 transition-colors hover:text-[#d96a55]"
+                className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-[#ff5a3c]"
               >
                 {label}
               </a>
@@ -31,9 +31,9 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="translate-y-[18%] whitespace-nowrap text-center text-[13.5vw] font-semibold uppercase leading-[0.8] tracking-[-0.02em] text-[#f3efe6]"
+        className="font-serif-display translate-y-[16%] whitespace-nowrap text-center text-[13vw] font-extrabold uppercase leading-[0.82] tracking-[-0.03em] text-white"
       >
-        Mr Sam<span className="font-serif-display font-light normal-case italic text-[#b63a2a]">Web3</span>
+        Mr Sam<span className="text-[#e63312]">Web3</span>
       </p>
     </footer>
   );

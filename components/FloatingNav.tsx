@@ -19,64 +19,70 @@ export function FloatingNav() {
   const isId = lang === "id";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#161410]/10 bg-[#f3efe6]/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:px-10">
-        <a href="#home" className="flex items-baseline gap-2 text-[#161410]">
-          <span className="h-2 w-2 translate-y-[-1px] rounded-full bg-[#b63a2a]" />
-          <span className="text-base font-semibold tracking-tight">Mr SamWeb3</span>
-          <span className="hidden font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#161410]/55 sm:inline">
-            Ferdy Afrizal
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1500px] items-center justify-between px-4 sm:px-8">
+        <a href="#home" className="flex items-center gap-2 text-white mix-blend-difference">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e63312] text-[11px] font-bold text-white">
+            S
           </span>
+          <span className="text-base font-semibold tracking-tight">Mr SamWeb3</span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
+        <nav className="hidden items-center gap-1 rounded-full bg-[#1c1c1a]/90 p-1.5 backdrop-blur md:flex">
+          {links.map((link, i) => (
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#161410]/70 transition-colors hover:text-[#b63a2a]"
+              className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                i === 0
+                  ? "bg-[#e63312] text-white"
+                  : "text-white/75 hover:bg-white/10 hover:text-white"
+              }`}
             >
               {isId ? link.idLabel : link.en}
             </a>
           ))}
+        </nav>
+
+        <div className="hidden items-center gap-5 text-white mix-blend-difference md:flex">
           <LanguageToggle />
           <a
             href="mailto:mrsamweb3@gmail.com"
-            className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#161410] underline decoration-[#b63a2a] decoration-2 underline-offset-4 hover:text-[#b63a2a]"
+            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-black mix-blend-normal transition-colors hover:bg-[#e63312] hover:text-white"
           >
             {isId ? "Email saya" : "Email me"}
           </a>
-        </nav>
+        </div>
 
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 text-white mix-blend-difference md:hidden">
           <LanguageToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="p-2 text-[#161410]"
+            className="p-2"
             aria-label={open ? "Close menu" : "Open menu"}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
       {open && (
-        <nav className="border-t border-[#161410]/10 bg-[#f3efe6] px-5 py-4 md:hidden">
+        <nav className="mx-4 rounded-3xl bg-[#141412] p-5 md:hidden">
           <div className="flex flex-col gap-1">
             {links.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={() => setOpen(false)}
-                className="py-2.5 font-serif-display text-2xl italic text-[#161410]"
+                className="rounded-full px-4 py-3 text-base font-medium text-white hover:bg-white/10"
               >
                 {isId ? link.idLabel : link.en}
               </a>
             ))}
             <a
               href="mailto:mrsamweb3@gmail.com"
-              className="py-2.5 text-base text-[#b63a2a]"
+              className="mt-2 rounded-full bg-[#e63312] px-4 py-3 text-center text-base font-semibold text-white"
             >
               mrsamweb3@gmail.com
             </a>

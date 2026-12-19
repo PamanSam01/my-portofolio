@@ -65,9 +65,9 @@ export function Experience() {
   const isId = lang === "id";
 
   return (
-    <section id="journey" className="bg-[#f3efe6] text-[#161410]">
-      <div className="mx-auto max-w-[1400px] px-5 pb-20 sm:px-10 sm:pb-32">
-        <p className="border-b border-[#161410]/15 pb-4 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#161410]/70">
+    <section id="journey" className="bg-[#f4f4f1] text-[#111110]">
+      <div className="mx-auto max-w-[1500px] px-5 pb-20 sm:px-10 sm:pb-32">
+        <p className="border-b border-[#111110]/12 pb-4 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#111110]/55">
           04 — {isId ? "Perjalanan" : "Journey"}
         </p>
 
@@ -77,15 +77,15 @@ export function Experience() {
             return (
               <article
                 key={entry.year + text.title}
-                className="grid gap-3 border-b border-[#161410]/15 py-9 sm:py-11 lg:grid-cols-12 lg:gap-10"
+                className="grid gap-3 border-b border-[#111110]/12 py-9 sm:py-11 lg:grid-cols-12 lg:gap-10"
               >
-                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#161410]/55 lg:col-span-3">
+                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#111110]/50 lg:col-span-3">
                   {entry.year}
                 </p>
-                <h3 className="font-serif-display text-2xl font-normal leading-tight sm:text-3xl lg:col-span-4">
+                <h3 className="font-serif-display text-2xl font-bold leading-tight tracking-[-0.01em] sm:text-3xl lg:col-span-4">
                   {text.title}
                 </h3>
-                <p className="max-w-xl text-base leading-relaxed text-[#161410]/80 lg:col-span-5">
+                <p className="max-w-xl text-base leading-relaxed text-[#111110]/75 lg:col-span-5">
                   {text.body}
                 </p>
               </article>

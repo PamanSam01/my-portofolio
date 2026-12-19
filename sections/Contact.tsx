@@ -36,29 +36,29 @@ export function Contact() {
   }
 
   const inputClass =
-    "mt-2 w-full border-0 border-b border-[#f3efe6]/25 bg-transparent px-0 py-3 text-base text-[#f3efe6] outline-none transition-colors placeholder:text-[#f3efe6]/35 focus:border-[#d96a55]";
+    "mt-2 w-full border-0 border-b border-white/30 bg-transparent px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#e63312]";
 
   return (
-    <section id="contact" className="bg-[#161410] text-[#f3efe6]">
-      <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-20 sm:px-10 sm:py-32 lg:grid-cols-2 lg:gap-20">
+    <section id="contact" className="bg-[#091864] text-white">
+      <div className="mx-auto grid max-w-[1500px] gap-14 px-5 py-20 sm:px-10 sm:py-32 lg:grid-cols-2 lg:gap-20">
         <div>
-          <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/60">
+          <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
             05 — {isId ? "Kontak" : "Contact"}
           </p>
           <h2 className="mt-8 text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
             {isId ? "Punya proyek? " : "Have a project? "}
-            <span className="font-serif-display font-light italic text-[#d96a55]">
+            <span className="font-serif-display text-[#ff5a3c]">
               {isId ? "Ceritakan." : "Tell me."}
             </span>
           </h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[#f3efe6]/75">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-white/75">
             {isId
               ? "Untuk kolaborasi film, program kreator, atau produk Web3 — email adalah cara tercepat."
               : "For film collaborations, creator programs, or Web3 products — email is the fastest way to reach me."}
           </p>
           <a
             href="mailto:mrsamweb3@gmail.com"
-            className="font-serif-display mt-8 inline-block text-2xl italic text-[#f3efe6] underline decoration-[#b63a2a] decoration-2 underline-offset-8 hover:text-[#d96a55] sm:text-3xl"
+            className="font-serif-display mt-8 inline-block break-all text-2xl font-bold text-white underline decoration-[#e63312] decoration-2 underline-offset-8 hover:text-[#ff5a3c] sm:text-3xl"
           >
             mrsamweb3@gmail.com
           </a>
@@ -72,7 +72,7 @@ export function Contact() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#f3efe6]/70 hover:text-[#d96a55]"
+                    className="inline-flex items-center gap-1 font-mono-label text-[11px] uppercase tracking-[0.18em] text-white/70 hover:text-[#ff5a3c]"
                   >
                     {label}
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-50" />
@@ -84,7 +84,7 @@ export function Contact() {
 
         <form onSubmit={handleSubmit} className="space-y-8 lg:pt-16">
           <label className="block">
-            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/60">
+            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
               {isId ? "Nama" : "Name"}
             </span>
             <input
@@ -96,7 +96,7 @@ export function Contact() {
             />
           </label>
           <label className="block">
-            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/60">Email</span>
+            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">Email</span>
             <input
               required
               type="email"
@@ -107,7 +107,7 @@ export function Contact() {
             />
           </label>
           <label className="block">
-            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6]/60">
+            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
               {isId ? "Pesan" : "Message"}
             </span>
             <textarea
@@ -125,7 +125,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="border border-[#f3efe6]/40 px-8 py-3.5 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#f3efe6] transition-colors hover:bg-[#f3efe6] hover:text-[#161410] disabled:opacity-50"
+            className="rounded-full bg-[#e63312] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#c92a0e] disabled:opacity-50"
           >
             {status === "sending"
               ? isId
@@ -144,7 +144,7 @@ export function Contact() {
             </p>
           )}
           {status === "error" && (
-            <p className="text-sm text-[#d96a55]">
+            <p className="text-sm text-[#ff8a70]">
               {isId
                 ? "Gagal terkirim. Email langsung saja ke mrsamweb3@gmail.com."
                 : "That didn't go through. Email me directly at mrsamweb3@gmail.com."}

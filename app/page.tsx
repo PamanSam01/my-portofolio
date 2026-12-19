@@ -11,7 +11,7 @@ import { Footer } from "@/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#f3efe6] text-[#161410]">
+    <main className="relative min-h-screen bg-[#0a0a09] text-[#f7f7f4]">
       <FloatingNav />
       <Hero />
       <AiFilm />
