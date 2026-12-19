@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LanguageToggle } from "./LanguageToggle";
+import { logoDataUri } from "@/lib/logo";
 
 const links = [
   { id: "films", en: "Films", idLabel: "Film" },
@@ -39,9 +40,7 @@ export function FloatingNav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto flex h-[4.5rem] max-w-[1500px] items-center justify-between px-4 sm:px-8">
         <a href="#home" className="flex items-center gap-2 rounded-full bg-[#141412]/90 py-1.5 pl-1.5 pr-4 text-white backdrop-blur">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e63312] text-[11px] font-bold text-white">
-            S
-          </span>
+          <img src={logoDataUri} alt="Mr SamWeb3 logo" className="h-8 w-8 rounded-full object-cover" />
           <span className="text-base font-semibold tracking-tight">Mr SamWeb3</span>
         </a>
 

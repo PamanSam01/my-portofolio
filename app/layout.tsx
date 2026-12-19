@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
+import { faviconDataUri } from "@/lib/logo";
 
 export const metadata: Metadata = {
+  icons: { icon: faviconDataUri, apple: faviconDataUri },
   title: "Mr SamWeb3 (Ferdy Afrizal) — AI Short Films",
   description:
     "AI short films by Ferdy Afrizal (Mr SamWeb3), Indonesia. Four approved Chroma Awards Season 2 submissions, spec ads, music videos, and Web3 products.",
