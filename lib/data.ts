@@ -352,20 +352,6 @@ export const aiFilms = [
     url: "https://www.youtube.com/watch?v=VLVqZhaMpus",
     kanji: "盗",
   },
-  {
-    id: "gravitys-day-off",
-    title: "GRAVITY'S DAY OFF",
-    category: { en: "AI Micro Film • 5 Seconds", id: "Film Mikro AI • 5 Detik" },
-    venue: "PicLumen × HappyWan Challenge",
-    status: { en: "Challenge entry", id: "Entry challenge" },
-    description: {
-      en: "One impossible moment that feels real: glowing rain falls upward while a puddle turns into a starry sky under a red umbrella.",
-      id: "Satu momen mustahil yang terasa nyata: hujan bercahaya naik ke atas sementara genangan berubah jadi langit berbintang di bawah payung merah.",
-    },
-    tags: ["HAPPYWAN", "PICLUMEN", "MICRO FILM", "ONE SHOT"],
-    url: "https://www.youtube.com/@Mrsamweb3",
-    kanji: "雨",
-  },
 ];
 
 export const timeline = [
