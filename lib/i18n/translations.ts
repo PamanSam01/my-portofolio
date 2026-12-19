@@ -11,7 +11,7 @@ export const translations = {
     hero: {
       greeting: "Welcome To My World",
       location: "BANDUNG",
-      role: "CREATIVE FRONTEND REBELLION",
+      role: "AI FILM • WEB3 • AI AGENTS",
       words: ["Craft", "The", "Unreal"],
       btnExecute: "EXECUTE PORTFOLIO",
       btnLink: "ESTABLISH LINK",
@@ -83,7 +83,7 @@ export const translations = {
     },
     footer: {
       copyright: "ALL SYSTEMS NOMINAL. COPYRIGHT",
-      role: "CREATIVE FRONTEND REBELLION",
+      role: "AI FILM • WEB3 • AI AGENTS",
       shutdown: "INITIATE SHUTDOWN SEQUENCE",
       nextLayerPrefix: "SEE YOU IN THE",
       nextLayerHighlight: "NEXT LAYER",
@@ -101,7 +101,7 @@ export const translations = {
     hero: {
       greeting: "Welcome To My World",
       location: "BANDUNG",
-      role: "REBELI FRONTEND KREATIF",
+      role: "FILM AI • WEB3 • AI AGENT",
       words: ["Rakit", "Yang", "Tak Nyata"],
       btnExecute: "EKSEKUSI PORTOFOLIO",
       btnLink: "BUAT TAUTAN",
@@ -173,7 +173,7 @@ export const translations = {
     },
     footer: {
       copyright: "SELURUH SISTEM NORMAL. HAK CIPTA",
-      role: "REBELI FRONTEND KREATIF",
+      role: "FILM AI • WEB3 • AI AGENT",
       shutdown: "MULAI URUTAN PENUTUPAN",
       nextLayerPrefix: "SAMPAI JUMPA DI",
       nextLayerHighlight: "LAPISAN BERIKUTNYA",

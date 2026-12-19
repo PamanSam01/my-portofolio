@@ -15,7 +15,7 @@ export function Footer() {
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-blood/40 to-transparent" />
       
       <div className="absolute inset-y-0 left-0 w-[200%] animate-marquee whitespace-nowrap font-display text-[12vw] uppercase leading-none text-bone/5 opacity-50 mix-blend-overlay">
-        Ferdy A // {t('footer.role')} // END_OF_TRANSMISSION //&nbsp;
+        Mr SamWeb3 // {t('footer.role')} // END_OF_TRANSMISSION //&nbsp;
       </div>
       
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-16 text-center">
@@ -42,9 +42,10 @@ export function Footer() {
           className="flex flex-wrap items-center justify-center gap-4"
         >
           {socials.map(({ label, href, icon: Icon }) => (
-            <a 
-              key={label} 
-              href={href} 
+            <a
+              key={label}
+              href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="group relative grid h-14 w-14 place-items-center border border-bone/20 bg-ink/50 text-bone/60 transition-all hover:-translate-y-1 hover:border-blood hover:text-white" 
               aria-label={label}
             >
@@ -55,7 +56,7 @@ export function Footer() {
         </motion.div>
 
         <div className="mt-20 flex w-full items-center justify-between border-t border-bone/10 pt-8 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-bone/40">
-          <p>© {new Date().getFullYear()} FERDY A. SYSTEM_OFLINE.</p>
+          <p>© {new Date().getFullYear()} MR SAMWEB3 (FERDY AFRIZAL). SYSTEM_OFFLINE.</p>
           <div className="flex gap-4">
             <span className="animate-pulse text-blood">REC</span>
             <span>00:00:00</span>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Github } from "lucide-react";
+import { Github, Youtube, Linkedin, Mail } from "lucide-react";
 
 const XIcon = (props: any) => React.createElement(
   "svg",
@@ -10,11 +10,14 @@ const XIcon = (props: any) => React.createElement(
 );
 
 export const socials = [
+  { label: "YouTube", href: "https://www.youtube.com/@Mrsamweb3", icon: Youtube },
+  { label: "X", href: "https://x.com/MrSamweb3", icon: XIcon },
   { label: "GitHub", href: "https://github.com/PamanSam01", icon: Github },
-  { label: "X", href: "https://x.com/MrSamweb3", icon: XIcon }
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ferdy-afrizal-076a78407/", icon: Linkedin },
+  { label: "Email", href: "mailto:mrsamweb3@gmail.com", icon: Mail }
 ];
 
-export const navItems = ["home", "about", "skills", "credentials", "blog", "projects", "contact"];
+export const navItems = ["home", "about", "films", "skills", "credentials", "projects", "contact"];
 
 export type SkillLevel = "CORE" | "ACTIVE" | "EXPLORING";
 
@@ -206,45 +209,12 @@ export const projects = [
     year: "2026",
   },
   {
-    id: "arcpass",
-    title: "ArcPass",
-    category: "Web3",
-    tagline: {
-      en: "Financial Identity on Arc Testnet L1",
-      id: "Identitas Finansial di Arc Testnet L1",
-    },
-    tags: {
-      en: ["ARC TESTNET", "USDC", "SMART CONTRACTS", "EVM", "FINANCIAL IDENTITY"],
-      id: ["ARC TESTNET", "USDC", "SMART CONTRACT", "EVM", "IDENTITAS FINANSIAL"],
-    },
-    description: {
-      en: "A non-custodial financial identity protocol on Arc Testnet. Users mint permanent human-readable .arc identities linked to their wallets, enabling seamless USDC peer-to-peer transfers to names instead of intimidating 42-character hexadecimal addresses.",
-      id: "Protokol identitas finansial non-kustodian di Arc Testnet. Pengguna membuat nama domain .arc permanen yang terhubung ke dompet, memungkinkan transfer stablecoin USDC ke nama manusia secara aman tanpa alamat heksadesimal.",
-    },
-    features: {
-      en: [
-        "Permanent .arc human-readable identity minting",
-        "USDC payments routed to names with pre-flight simulation",
-        "Zero off-chain custody: verified directly on Arc Testnet L1",
-      ],
-      id: [
-        "Pembuatan identitas permanen ramah manusia .arc",
-        "Pembayaran USDC ke nama dengan simulasi transaksi",
-        "Kedaulatan penuh: diverifikasi langsung di Arc Testnet L1",
-      ],
-    },
-    url: "https://arcpass.xyz/",
-    previewImage: "/images/projects/arcpass.png",
-    status: "LIVE ON ARC L1",
-    year: "2026",
-  },
-  {
     id: "tamasave",
     title: "TamaSave",
     category: "Web3",
     tagline: {
-      en: "Gamified Web3 Savings with Ritual Network • Built by 0xPamanSam",
-      id: "Tabungan Web3 Tergamifikasi dengan Ritual Network • Karya 0xPamanSam",
+      en: "Gamified Web3 Savings with Ritual Network • Built by Mr SamWeb3",
+      id: "Tabungan Web3 Tergamifikasi dengan Ritual Network • Karya Mr SamWeb3",
     },
     tags: {
       en: ["RITUAL NETWORK", "RITUAL SCHEDULER", "GAMIFIED DEFI", "NEXT.JS", "SMART CONTRACTS"],
@@ -269,39 +239,6 @@ export const projects = [
     url: "https://tamasave.vercel.app/",
     previewImage: "/images/projects/tamasave.png",
     status: "LIVE ON RITUAL",
-    year: "2026",
-  },
-  {
-    id: "drift",
-    title: "Drift",
-    category: "AI",
-    tagline: {
-      en: "One Day in a City, Planned by Your Taste • Powered by Qloo 250M Graph",
-      id: "Satu Hari di Kota Sesuai Seleramu • Didukung Graf Qloo 250 Juta Entitas",
-    },
-    tags: {
-      en: ["QLOO AI GRAPH", "CULTURAL TECH", "NEXT.JS", "GEOSPATIAL", "TASTE DNA"],
-      id: ["GRAF AI QLOO", "TEKNOLOGI KULTUR", "NEXT.JS", "GEOSPASIAL", "DNA SELERA"],
-    },
-    description: {
-      en: "A cultural itinerary discovery engine powered by Qloo's 250-million-entity cross-domain taste graph. A 60-second interview about the music, films, and brands you love generates an entire day in any city on Earth—coffee, museum, record store, dinner, and live music—each stop explained by taste overlap.",
-      id: "Mesin perencana rute kultural bertenaga graf selera lintas domain Qloo berisi 250 juta entitas. Wawancara 60 detik tentang musik, film, dan brand favorit menghasilkan rencana perjalanan satu hari penuh di kota mana pun di dunia dengan penjelasan kecocokan selera.",
-    },
-    features: {
-      en: [
-        "60-second cultural taste DNA interview without user accounts",
-        "Cross-domain affinity matching across 250M entities in Qloo graph",
-        "Full-day timeline with curated stops and cultural rationale",
-      ],
-      id: [
-        "Wawancara DNA selera kultural 60 detik tanpa perlu akun",
-        "Pencocokan afinitas lintas domain dari 250 juta entitas Qloo",
-        "Linimasa rute satu hari lengkap dengan alasan kecocokan kultural",
-      ],
-    },
-    url: "https://drift-eta-two.vercel.app/",
-    previewImage: "/images/projects/drift.png",
-    status: "LIVE APPLICATION",
     year: "2026",
   },
   {
@@ -336,6 +273,98 @@ export const projects = [
     previewImage: "/images/projects/prooffolio.png",
     status: "LIVE ON SUI",
     year: "2026",
+  },
+];
+
+export const aiFilms = [
+  {
+    id: "the-last-tuner",
+    title: "THE LAST TUNER",
+    category: { en: "Sci-Fi Short Film • 2:03", id: "Film Pendek Sci-Fi • 2:03" },
+    venue: "Chroma Awards Season 2",
+    status: { en: "Approved submission", id: "Submission disetujui" },
+    description: {
+      en: "Character-locked AI short film entered in the Film & TV category, paired with a behind-the-scenes breakdown of the production process.",
+      id: "Film pendek AI dengan karakter terkunci untuk kategori Film & TV, dilengkapi breakdown behind-the-scenes proses produksinya.",
+    },
+    tags: ["AI FILM", "CHROMA AWARDS", "CHARACTER LOCK", "BTS BREAKDOWN"],
+    url: "https://www.youtube.com/watch?v=6U7qCs5gvD4",
+    btsUrl: "https://www.youtube.com/watch?v=PcxMN6Se_Zg",
+    kanji: "映",
+  },
+  {
+    id: "silentia",
+    title: "SILENTIA",
+    subtitle: "Turn Down the World",
+    category: { en: "Luxury Spec Ad • 0:31 • 2K", id: "Spec Ad Mewah • 0:31 • 2K" },
+    venue: "Chroma Awards Season 2",
+    status: { en: "Approved submission", id: "Submission disetujui" },
+    description: {
+      en: "Luxury spec commercial built around a single sonic idea: turning the volume of the world down. Entered in the Ad category with its own making-of breakdown.",
+      id: "Spec commercial mewah yang dibangun dari satu ide sonik: menurunkan volume dunia. Masuk kategori Ad dengan breakdown making-of tersendiri.",
+    },
+    tags: ["SPEC AD", "CHROMA AWARDS", "SOUND DESIGN", "MAKING OF"],
+    url: "https://www.youtube.com/watch?v=JpFpe-Z6mdk",
+    btsUrl: "https://www.youtube.com/watch?v=6HY31sObCv0",
+    kanji: "静",
+  },
+{
+    id: "galaxy-noodle",
+    title: "GALAXY NOODLE",
+    subtitle: "은하수 라면",
+    category: { en: "AI Music Video • 1:31", id: "Video Musik AI • 1:31" },
+    venue: "YouTube • Mr SamWeb3",
+    status: { en: "Latest release", id: "Rilisan terbaru" },
+    description: {
+      en: "Original Korean-English electro-pop music video — a neon bowl of noodles served somewhere between Seoul and the Milky Way.",
+      id: "Video musik electro-pop Korea-Inggris orisinal — semangkuk mi neon yang disajikan di antara Seoul dan Bima Sakti.",
+    },
+    tags: ["MUSIC VIDEO", "ELECTRO-POP", "KOREAN-ENGLISH", "ORIGINAL SONG"],
+    url: "https://www.youtube.com/watch?v=2iAlXweUdR0",
+    kanji: "麺",
+  },
+  {
+    id: "ashes-of-kowloon",
+    title: "ASHES OF KOWLOON",
+    subtitle: "Brothers Blade",
+    category: { en: "AI Action Microdrama • 0:58", id: "Mikrodrama Aksi AI • 0:58" },
+    venue: "HappyWan + ElevenLabs",
+    status: { en: "Published work", id: "Karya terpublikasi" },
+    description: {
+      en: "A blade-and-brotherhood action microdrama set in the neon alleys of Kowloon, voiced with ElevenLabs.",
+      id: "Mikrodrama aksi pedang dan persaudaraan di gang neon Kowloon, dengan suara dari ElevenLabs.",
+    },
+    tags: ["MICRODRAMA", "ACTION", "HAPPYWAN", "ELEVENLABS"],
+    url: "https://www.youtube.com/watch?v=xzPRSOXhw1M",
+    kanji: "刃",
+  },
+  {
+    id: "grand-heist-mr-biscuit",
+    title: "THE GRAND HEIST OF MR. BISCUIT",
+    category: { en: "35mm AI Heist Comedy • 0:45", id: "Komedi Heist AI 35mm • 0:45" },
+    venue: "Topview × HappyWan Challenge",
+    status: { en: "Challenge entry", id: "Entry challenge" },
+    description: {
+      en: "A 35mm-styled heist comedy in miniature: one very serious biscuit, one very ambitious robbery.",
+      id: "Komedi heist bergaya 35mm dalam skala mini: satu biskuit yang sangat serius, satu perampokan yang sangat ambisius.",
+    },
+    tags: ["HEIST COMEDY", "35MM", "TOPVIEW", "HAPPYWAN"],
+    url: "https://www.youtube.com/watch?v=VLVqZhaMpus",
+    kanji: "盗",
+  },
+  {
+    id: "gravitys-day-off",
+    title: "GRAVITY'S DAY OFF",
+    category: { en: "AI Micro Film • 5 Seconds", id: "Film Mikro AI • 5 Detik" },
+    venue: "PicLumen × HappyWan Challenge",
+    status: { en: "Challenge entry", id: "Entry challenge" },
+    description: {
+      en: "One impossible moment that feels real: glowing rain falls upward while a puddle turns into a starry sky under a red umbrella.",
+      id: "Satu momen mustahil yang terasa nyata: hujan bercahaya naik ke atas sementara genangan berubah jadi langit berbintang di bawah payung merah.",
+    },
+    tags: ["HAPPYWAN", "PICLUMEN", "MICRO FILM", "ONE SHOT"],
+    url: "https://www.youtube.com/@Mrsamweb3",
+    kanji: "雨",
   },
 ];
 

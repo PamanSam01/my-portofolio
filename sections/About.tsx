@@ -10,22 +10,22 @@ export function About() {
 
   const bio = isId
     ? {
-        p1: "Saya adalah independent builder asal Indonesia yang dikenal dengan nama PamanSam (Ferdy A) di ekosistem Web3. Fokus saya adalah membangun aplikasi terdesentralisasi, AI Agent, serta berbagai produk digital eksperimental.",
+        p1: "Saya Ferdy Afrizal, dikenal sebagai Mr SamWeb3 (Paman Sam): AI filmmaker dan independent builder asal Indonesia. Saya membuat film pendek AI dan spec ad, aplikasi terdesentralisasi, serta AI Agent.",
         p2: "Saya mengembangkan berbagai proyek menggunakan teknologi seperti React, Next.js, TypeScript, dan Python, sekaligus mengeksplorasi ekosistem Ethereum, Solana, Aptos, dan Sui.",
         p3: "Saya senang mengubah ide menjadi produk nyata, bereksperimen dengan teknologi baru, dan membangun solusi yang menghubungkan Web3 dan AI dengan kebutuhan dunia nyata.",
         origin: "ORIGIN // INDONESIA",
         builderTitle: "BUILDER'S MINDSET",
         builderSubtitle: "Mengubah ide menjadi produk nyata melalui eksperimen, teknologi, dan pembangunan berkelanjutan.",
-        tags: ["APLIKASI WEB3", "AI AGENT", "REACT & NEXT.JS", "PYTHON", "SOLANA & EVM"],
+        tags: ["FILM AI", "APLIKASI WEB3", "AI AGENT", "REACT & NEXT.JS", "SOLANA & EVM"],
       }
     : {
-        p1: "I'm an independent builder from Indonesia, known as PamanSam (Ferdy A) in the Web3 ecosystem. My work revolves around building decentralized applications, AI-powered agents, and experimental digital products.",
+        p1: "I'm Ferdy Afrizal, known as Mr SamWeb3 (Paman Sam): an AI filmmaker and independent builder from Indonesia. I make character-locked AI short films and spec ads, decentralized applications, and AI-powered agents.",
         p2: "I work with technologies such as React, Next.js, TypeScript, and Python, while exploring ecosystems including Ethereum, Solana, Aptos, and Sui.",
         p3: "I enjoy turning ideas into functional products, experimenting with emerging technologies, and building solutions that connect Web3 and AI with real-world utility.",
         origin: "ORIGIN // INDONESIA",
         builderTitle: "BUILDER'S MINDSET",
         builderSubtitle: "Turning ideas into products through experimentation, technology, and continuous building.",
-        tags: ["WEB3 APPS", "AI AGENTS", "REACT & NEXT.JS", "PYTHON", "SOLANA & EVM"],
+        tags: ["AI FILM", "WEB3 APPS", "AI AGENTS", "REACT & NEXT.JS", "SOLANA & EVM"],
       };
 
   return (
@@ -46,7 +46,7 @@ export function About() {
             <span className="h-[2px] w-8 bg-[#ff3838]" />
           </div>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-display">
-            About Me
+            {isId ? "Tentang Saya" : "About Me"}
           </h2>
         </div>
 
@@ -139,7 +139,7 @@ export function About() {
               <div className="relative z-10 w-full h-full flex items-center justify-center overflow-hidden rounded-xl bg-black/50 border border-white/10 group-hover:border-[#ff3838]/40 transition-colors">
                 <img
                   src="/images/builder-portrait.jpg"
-                  alt="PamanSam (Ferdy A) - Web3 & AI Developer Workspace"
+                  alt="Mr SamWeb3 (Ferdy Afrizal) - AI Filmmaker & Web3 Developer Workspace"
                   className="w-full h-full object-cover object-center max-h-[260px] sm:max-h-[320px] lg:max-h-[360px] rounded-xl drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-500"
                 />
               </div>

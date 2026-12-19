@@ -12,6 +12,7 @@ import dynamic from "next/dynamic";
 import { Hero } from "@/sections/Hero";
 
 const About = dynamic(() => import("@/sections/About").then((mod) => mod.About), { ssr: false });
+const AiFilm = dynamic(() => import("@/sections/AiFilm").then((mod) => mod.AiFilm), { ssr: false });
 const Projects = dynamic(() => import("@/sections/Projects").then((mod) => mod.Projects), { ssr: false });
 const Skills = dynamic(() => import("@/sections/Skills").then((mod) => mod.Skills), { ssr: false });
 const Credentials = dynamic(() => import("@/sections/Credentials").then((mod) => mod.Credentials), { ssr: false });
@@ -34,6 +35,8 @@ export default function Home() {
         <FloatingNav />
         <Hero />
         <About />
+        <div className="px-5"><JapaneseDivider motif="kunai" className="max-w-4xl mx-auto opacity-75 my-0" /></div>
+        <AiFilm />
         <div className="px-5"><JapaneseDivider motif="leaf" className="max-w-4xl mx-auto opacity-75 my-0" /></div>
         <Skills />
         <div className="px-5"><JapaneseDivider motif="shuriken" className="max-w-4xl mx-auto opacity-75 my-0" /></div>

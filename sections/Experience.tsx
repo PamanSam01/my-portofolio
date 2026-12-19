@@ -387,7 +387,7 @@ export function Experience() {
 
   return (
     <section
-      id="blog"
+      id="journey"
       className="relative z-10 px-5 py-20 md:py-32 text-white sm:px-8 lg:px-14 bg-[#0a0607] border-t border-[#ff3838]/15 overflow-hidden"
     >
       {/* Anchor aliases for backwards compatibility and seamless navbar linking */}

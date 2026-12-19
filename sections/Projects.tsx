@@ -57,16 +57,6 @@ export const liveProjectsData: ProjectShowcaseItem[] = [
     chapter: "巻ノ三",
     sealKanji: "術",
   },
-  {
-    ...projects[3],
-    chapter: "巻ノ四",
-    sealKanji: "基",
-  },
-  {
-    ...projects[4],
-    chapter: "巻ノ五",
-    sealKanji: "極",
-  },
 ];
 
 export function Projects() {
@@ -91,7 +81,6 @@ export function Projects() {
   const categories = [
     { id: "All", labelEn: "All Projects", labelId: "Semua Proyek" },
     { id: "Web3", labelEn: "Web3 & Protocols", labelId: "Web3 & Protokol" },
-    { id: "AI", labelEn: "AI & Cultural Tech", labelId: "AI & Teknologi Kultur" },
   ];
 
   const getCategoryCount = (catId: string) => {
@@ -167,8 +156,8 @@ export function Projects() {
 
             <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
               {lang === "id"
-                ? "Showcase interaktif dari lima proyek dan protokol nyata yang aktif dideploy oleh Ferdy Afrizal (PamanSam): mencakup video generatif Monad, identitas finansial Arc, tabungan tergamifikasi Ritual, perencana rute kultur Qloo, dan paspor profesional Sui."
-                : "An interactive portfolio showcase featuring five active production protocols and web applications engineered by Ferdy Afrizal (PamanSam)—complete with live embedded previews and authentic verified architectures."}
+                ? "Showcase interaktif dari tiga proyek nyata yang aktif dideploy oleh Ferdy Afrizal (Mr SamWeb3): video generatif Monad, tabungan tergamifikasi Ritual, dan paspor profesional Sui."
+                : "An interactive portfolio showcase featuring three live production applications engineered by Ferdy Afrizal (Mr SamWeb3)—complete with live embedded previews."}
             </p>
           </div>
 
@@ -494,8 +483,8 @@ export function Projects() {
               </span>
               <span className="text-xs text-zinc-400">
                 {lang === "id"
-                  ? "Seluruh proyek di atas dapat diakses langsung secara onchain dan publik. Ingin berkolaborasi atau mendiskusikan integrasi?"
-                  : "All five projects above are live, interactive, and verifiable onchain. Interested in collaborating or building together?"}
+                  ? "Ketiga proyek di atas live dan dapat diakses publik. Ingin berkolaborasi atau mendiskusikan integrasi?"
+                  : "All three projects above are live and publicly accessible. Interested in collaborating or building together?"}
               </span>
             </div>
           </div>

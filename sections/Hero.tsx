@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
+import { Github, Clapperboard } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { useIntro } from "@/components/intro/IntroContext";
 import { ShurikenIcon, KunaiIcon } from "@/components/ornaments/KonohaIcons";
@@ -31,20 +30,9 @@ export function Hero() {
   const showCharacter = isComplete || phase === "shinobi" || phase === "identity" || phase === "transition";
   const showHeroUI = isComplete || phase === "identity" || phase === "transition";
 
-  // Identity alternating transition: 0 = "PAMANSAM", 1 = "FERDY A"
-  const [identityIndex, setIdentityIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIdentityIndex((prev) => (prev === 0 ? 1 : 0));
-    }, 3500);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const isPamanSam = identityIndex === 0;
-  const firstName = isPamanSam ? "PAMAN" : "FERDY";
-  const accentName = isPamanSam ? "SAM" : "A";
+  // Locked public identity: PAMAN SAM (Mr SamWeb3 / Ferdy Afrizal)
+  const firstName = "PAMAN";
+  const accentName = "SAM";
 
   const techStackItems: DockItem[] = [
     { name: "React", icon: ReactIcon },
@@ -147,7 +135,7 @@ export function Hero() {
             <div className="mb-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#160c0e]/80 border border-[#ff3838]/30 shadow-[0_0_15px_rgba(255,56,56,0.25)] backdrop-blur-md">
               <ShurikenIcon className="w-3.5 h-3.5 text-[#ff7844] animate-spin-slow drop-shadow-[0_0_8px_rgba(255,120,68,0.8)]" />
               <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#ff7844] drop-shadow-[0_0_12px_rgba(255,120,68,0.7)]">
-                ウェブ3デベロッパー
+                AI映画作家 • ウェブ3
               </span>
               <span className="text-[10px] font-mono text-zinc-500">• 忍 SHINOBI</span>
             </div>
@@ -184,11 +172,11 @@ export function Hero() {
 
             {/* Subtitle with bullet dividers */}
             <p className="mt-3 sm:mt-4 text-sm sm:text-lg md:text-xl font-medium text-zinc-100 tracking-wide flex flex-wrap items-center gap-2 sm:gap-3">
+              <span>AI Filmmaker</span>
+              <span className="text-[#ff3838] font-bold">•</span>
               <span>Web3 Developer</span>
               <span className="text-[#ff3838] font-bold">•</span>
               <span>AI Builder</span>
-              <span className="text-[#ff3838] font-bold">•</span>
-              <span>Indie Hacker</span>
             </p>
           </motion.div>
 
@@ -210,16 +198,24 @@ export function Hero() {
           >
             {/* Description Paragraph */}
             <p className="text-sm sm:text-base leading-relaxed text-zinc-300 max-w-lg">
-              Building onchain products, AI agents, and creative tools that bridge real utility with Web3 innovation.
+              Mr SamWeb3 — character-locked AI short films and spec ads, plus onchain products and AI agents that bridge real utility with Web3 innovation.
             </p>
 
             {/* View Projects and GitHub Buttons with Chakra Glow */}
             <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4">
               <a
-                href="#projects"
+                href="#films"
                 className="group relative inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-[#e52e2e] via-[#ff3b3b] to-[#ff5722] shadow-[0_0_25px_rgba(229,46,46,0.55)] hover:shadow-[0_0_35px_rgba(255,59,59,0.85),0_0_45px_rgba(255,120,68,0.4)] hover:scale-105 transition-all"
               >
                 <KunaiIcon className="w-4 h-4 text-white -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+                <span>Watch AI Films</span>
+              </a>
+
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-medium text-zinc-200 bg-[#161011]/85 hover:bg-[#221618] border border-white/15 hover:border-[#ff3838]/60 shadow-lg hover:shadow-[0_0_25px_rgba(255,56,56,0.4)] hover:scale-105 transition-all"
+              >
+                <Clapperboard className="w-4 h-4 text-white group-hover:text-[#ff7844] transition-colors" />
                 <span>View Projects</span>
               </a>
 

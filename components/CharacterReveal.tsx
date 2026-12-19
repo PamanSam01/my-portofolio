@@ -335,10 +335,10 @@ export function CharacterReveal({
       <div className="absolute top-[8%] right-[8%] w-[55%] h-[55%] bg-[#ff7844]/15 rounded-full blur-xl pointer-events-none" />
 
       {/* ── FLOATING INSTRUCTION BADGE ────────────────────────── */}
-      <div className="absolute -top-10 sm:-top-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#120a0c]/90 border border-[#ff3838]/40 shadow-[0_0_20px_rgba(255,56,56,0.35)] backdrop-blur-md text-zinc-200 text-xs sm:text-sm font-medium animate-float-subtle select-none whitespace-nowrap">
+      <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 z-30 max-w-[92%] pointer-events-none flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#120a0c]/90 border border-[#ff3838]/40 shadow-[0_0_20px_rgba(255,56,56,0.35)] backdrop-blur-md text-zinc-200 text-xs sm:text-sm font-medium animate-float-subtle select-none whitespace-nowrap">
         <span className="text-[#ff7844] font-bold text-sm">✦</span>
         <span>
-          {isTouchDevice ? "Touch & swipe Naruto to reveal 0xSam" : "Brush Naruto to reveal 0xSam"}
+          {isTouchDevice ? "Touch & swipe Naruto to reveal Mr SamWeb3" : "Brush Naruto to reveal Mr SamWeb3"}
         </span>
       </div>
 

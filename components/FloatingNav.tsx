@@ -22,7 +22,7 @@ export function FloatingNav() {
     { id: "about", label: "About" },
     { id: "skills", label: "Skills" },
     { id: "credentials", label: "Credentials" },
-    { id: "blog", label: "Blog" },
+    { id: "films", label: "AI Film" },
     { id: "projects", label: "Projects" },
   ];
 
@@ -47,7 +47,7 @@ export function FloatingNav() {
 
       // Focal point: 35% down viewport (below floating navbar)
       const targetOffset = scrollPosition + windowHeight * 0.35;
-      const navIds = ["home", "about", "skills", "credentials", "blog", "projects"];
+      const navIds = ["home", "about", "films", "skills", "credentials", "projects"];
 
       let current = "home";
       for (const id of navIds) {
@@ -119,11 +119,11 @@ export function FloatingNav() {
             </div>
             <div className="flex flex-col">
               <span className="text-sm sm:text-base font-semibold tracking-tight text-white group-hover:text-[#ff6b6b] transition-colors leading-tight flex items-center gap-1.5">
-                <span>Paman<span className="text-[#ff3838]">Sam</span></span>
+                <span>Mr Sam<span className="text-[#ff3838]">Web3</span></span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#ff3838]/15 border border-[#ff3838]/30 text-[#ff7844] font-mono">忍</span>
               </span>
               <span className="text-[10px] text-zinc-400 font-mono tracking-wider -mt-0.5">
-                0xSam • Konoha Grid
+                Ferdy Afrizal • Konoha Grid
               </span>
             </div>
           </a>
@@ -198,7 +198,7 @@ export function FloatingNav() {
             <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-5">
               <div className="flex items-center gap-2.5">
                 <KonohaLeafIcon className="w-5 h-5 text-[#ff3838]" color="#ff3838" />
-                <span className="font-semibold text-white tracking-tight">PamanSam Portfolio</span>
+                <span className="font-semibold text-white tracking-tight">Mr SamWeb3 Portfolio</span>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
@@ -240,7 +240,7 @@ export function FloatingNav() {
             {/* Footer */}
             <div className="relative z-10 border-t border-white/10 pt-4 text-xs font-mono text-zinc-500 flex justify-between">
               <span>KONOHA SECURE NET</span>
-              <span>© {new Date().getFullYear()} PAMANSAM</span>
+              <span>© {new Date().getFullYear()} MR SAMWEB3</span>
             </div>
           </motion.div>
         )}

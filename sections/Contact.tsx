@@ -123,6 +123,25 @@ export function Contact() {
                 : "All signals dispatched through this terminal are fully encrypted and securely routed to private network relays."}
             </p>
           </div>
+
+          {/* Direct comms: no form required */}
+          <div className="mt-8 flex flex-col gap-2.5 font-mono text-sm">
+            <span className="text-xs tracking-[0.3em] text-blood uppercase">
+              {lang === "id" ? "Atau hubungi langsung" : "Or reach me directly"}
+            </span>
+            <a href="mailto:mrsamweb3@gmail.com" className="text-bone/70 hover:text-white transition-colors">
+              mrsamweb3@gmail.com
+            </a>
+            <a href="https://www.youtube.com/@Mrsamweb3" target="_blank" rel="noopener noreferrer" className="text-bone/70 hover:text-white transition-colors">
+              youtube.com/@Mrsamweb3
+            </a>
+            <a href="https://www.linkedin.com/in/ferdy-afrizal-076a78407/" target="_blank" rel="noopener noreferrer" className="text-bone/70 hover:text-white transition-colors">
+              linkedin.com/in/ferdy-afrizal
+            </a>
+            <a href="https://x.com/MrSamweb3" target="_blank" rel="noopener noreferrer" className="text-bone/70 hover:text-white transition-colors">
+              x.com/MrSamweb3
+            </a>
+          </div>
         </div>
 
         <div className="relative min-h-[460px] overflow-hidden">

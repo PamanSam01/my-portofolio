@@ -6,9 +6,9 @@ import { IntroProvider } from "@/components/intro/IntroContext";
 import { CinematicOverlay } from "@/components/CinematicOverlay";
 
 export const metadata: Metadata = {
-  title: "PamanSam (0xSam) | Web3 Developer • AI Builder • Indie Hacker",
+  title: "Mr SamWeb3 (Ferdy Afrizal) | AI Filmmaker • Web3 Developer • AI Builder",
   description:
-    "Building onchain products, AI agents, and creative tools that bridge real utility with Web3 innovation.",
+    "AI film studio and onchain builder from Indonesia. Character-locked AI short films and spec ads (Chroma Awards Season 2), AI agents, and Web3 products.",
 };
 
 export default function RootLayout({
