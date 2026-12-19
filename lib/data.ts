@@ -188,8 +188,8 @@ export const projects = [
       id: ["MONAD", "REMOTION", "CHOG NFT", "REACT", "TEKNOLOGI KREATIF"],
     },
     description: {
-      en: "A broadcast video production studio on Monad. Your Chog Genesis NFT is the lead actor—traits drive the character rig, rarity determines rank HUD, and live $CHOG DEX data dynamically powers video edits with five Remotion templates exported as ready-to-air MP4.",
-      id: "Studio produksi video siaran di Monad. NFT Chog Genesis bertindak sebagai aktor utama—sifat menggerakkan rig karakter, kelangkaan menentukan HUD, dan data DEX $CHOG menggerakkan editan video dengan lima template Remotion siap ekspor MP4.",
+      en: "Video studio on Monad where your Chog Genesis NFT is the lead actor. Five Remotion templates turn its traits and live $CHOG price data into ready-to-post MP4s.",
+      id: "Studio video di Monad dengan NFT Chog Genesis sebagai aktor utama. Lima template Remotion mengubah trait dan data harga $CHOG menjadi MP4 siap posting.",
     },
     features: {
       en: [
@@ -221,8 +221,8 @@ export const projects = [
       id: ["RITUAL NETWORK", "RITUAL SCHEDULER", "DEFI GAME", "NEXT.JS", "SMART CONTRACT"],
     },
     description: {
-      en: "Turn savings goals into living digital pets on Ritual Chain. TamaSave uses Ritual Scheduler to automate recurring deposit cadences without needing active app sessions, while virtual pets evolve on-chain through emotional stages (Egg, Baby, Teen, Adult, Legendary).",
-      id: "Ubah target tabungan menjadi hewan peliharaan digital hidup di Ritual Chain. TamaSave memanfaatkan Ritual Scheduler untuk mengotomasi setoran berulang tanpa perlu membuka aplikasi, sementara hewan virtual berevolusi di on-chain (Egg, Baby, Teen, Adult, Legendary).",
+      en: "Savings goals as digital pets on Ritual Chain. Deposits run on a schedule via Ritual Scheduler, and the pet evolves on-chain as you hit your milestones.",
+      id: "Target tabungan jadi hewan peliharaan digital di Ritual Chain. Setoran berjalan terjadwal lewat Ritual Scheduler, dan hewannya berevolusi on-chain seiring target tercapai.",
     },
     features: {
       en: [
@@ -254,8 +254,8 @@ export const projects = [
       id: ["SUI BLOCKCHAIN", "PENYIMPANAN WALRUS", "KONTRAK MOVE", "KREDENSIAL", "TYPESCRIPT"],
     },
     description: {
-      en: "Decentralized trust infrastructure to issue, store, and query verifiable professional credentials on Sui blockchain and Walrus storage. Eliminates forgeable PDF resumes through cryptographically signed proofs, immutable onchain reputation weight, and deterministic talent discovery.",
-      id: "Infrastruktur reputasi desentralisasi untuk menerbitkan, menyimpan, dan memvalidasi kredensial profesional terverifikasi di blockchain Sui dan Walrus. Menggantikan resume PDF yang mudah dipalsukan dengan bukti bertanda tangan kriptografis dan reputasi onchain yang abadi.",
+      en: "Professional credentials issued and stored on Sui and Walrus, so a resume claim can be checked instead of trusted. Built to replace forgeable PDF certificates.",
+      id: "Kredensial profesional yang diterbitkan dan disimpan di Sui dan Walrus, supaya klaim di resume bisa dicek, bukan sekadar dipercaya. Pengganti sertifikat PDF yang mudah dipalsukan.",
     },
     features: {
       en: [
