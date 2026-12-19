@@ -21,7 +21,7 @@ export function FloatingNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto flex h-[4.5rem] max-w-[1500px] items-center justify-between px-4 sm:px-8">
-        <a href="#home" className="flex items-center gap-2 text-white mix-blend-difference">
+        <a href="#home" className="flex items-center gap-2 rounded-full bg-[#141412]/90 py-1.5 pl-1.5 pr-4 text-white backdrop-blur">
           <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e63312] text-[11px] font-bold text-white">
             S
           </span>
@@ -44,17 +44,17 @@ export function FloatingNav() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 text-white mix-blend-difference md:flex">
+        <div className="hidden items-center gap-4 rounded-full bg-[#141412]/90 py-1.5 pl-5 pr-1.5 text-white backdrop-blur md:flex">
           <LanguageToggle />
           <a
             href="mailto:mrsamweb3@gmail.com"
-            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-black mix-blend-normal transition-colors hover:bg-[#e63312] hover:text-white"
+            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-black transition-colors hover:bg-[#e63312] hover:text-white"
           >
             {isId ? "Email saya" : "Email me"}
           </a>
         </div>
 
-        <div className="flex items-center gap-4 text-white mix-blend-difference md:hidden">
+        <div className="flex items-center gap-3 rounded-full bg-[#141412]/90 px-4 py-1.5 text-white backdrop-blur md:hidden">
           <LanguageToggle />
           <button
             type="button"
