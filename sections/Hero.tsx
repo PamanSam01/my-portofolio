@@ -73,7 +73,7 @@ export function Hero() {
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
                 Mr SamWeb3 · @MrSamweb3
               </p>
-              <h1 className="font-serif-display mt-5 text-[13.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[5.6rem]">
+              <h1 className="font-serif-display mt-5 text-[13.5vw] font-extrabold leading-[0.95] tracking-[-0.015em] sm:text-7xl lg:text-[5.6rem]">
                 {isId ? (
                   <>
                     Film pendek AI
@@ -118,13 +118,13 @@ export function Hero() {
                 href="https://www.youtube.com/watch?v=6U7qCs5gvD4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden rounded-3xl lg:-mr-12 lg:mt-10"
+                className="group relative block overflow-hidden rounded-3xl lg:-mr-12 lg:mt-4"
                 aria-label="Watch THE LAST TUNER on YouTube"
               >
                 <img
                   src="https://i.ytimg.com/vi/6U7qCs5gvD4/maxresdefault.jpg"
                   alt="Still from THE LAST TUNER"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-[4/5]"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-[5/4]"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src =
                       "https://i.ytimg.com/vi/6U7qCs5gvD4/hqdefault.jpg";
