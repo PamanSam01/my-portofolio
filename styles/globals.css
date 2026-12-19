@@ -4,11 +4,12 @@
 
 @layer base {
   :root {
-    --font-bebas: 'Bebas Neue', Impact, sans-serif;
+    --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
-    --color-ink: #0e0d0c;
-    --color-bone: #f2efe9;
-    --color-blood: #c93a2e;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-paper: #f3efe6;
+    --color-ink: #161410;
+    --color-blood: #b63a2a;
   }
 
   html {
@@ -16,8 +17,8 @@
   }
 
   html, body {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -27,8 +28,17 @@
 
   ::selection {
     background: var(--color-blood);
-    color: #fff;
+    color: #f3efe6;
   }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
 }
 
 @media (prefers-reduced-motion: reduce) {

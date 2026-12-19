@@ -65,25 +65,29 @@ export function Experience() {
   const isId = lang === "id";
 
   return (
-    <section id="journey" className="border-t border-white/10 px-5 py-16 sm:px-8 sm:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          {isId ? "Perjalanan" : "Journey"}
-        </h2>
+    <section id="journey" className="bg-[#f3efe6] text-[#161410]">
+      <div className="mx-auto max-w-[1400px] px-5 pb-20 sm:px-10 sm:pb-32">
+        <p className="border-b border-[#161410]/15 pb-4 font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#161410]/70">
+          04 — {isId ? "Perjalanan" : "Journey"}
+        </p>
 
-        <div className="divide-y divide-white/10 border-y border-white/10">
+        <div className="mt-4">
           {entries.map((entry) => {
             const text = isId ? entry.id : entry.en;
             return (
               <article
                 key={entry.year + text.title}
-                className="grid gap-1 py-6 sm:grid-cols-[7rem_1fr] sm:gap-8"
+                className="grid gap-3 border-b border-[#161410]/15 py-9 sm:py-11 lg:grid-cols-12 lg:gap-10"
               >
-                <p className="text-sm font-medium text-zinc-500">{entry.year}</p>
-                <div>
-                  <h3 className="text-base font-semibold text-white">{text.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-300">{text.body}</p>
-                </div>
+                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#161410]/55 lg:col-span-3">
+                  {entry.year}
+                </p>
+                <h3 className="font-serif-display text-2xl font-normal leading-tight sm:text-3xl lg:col-span-4">
+                  {text.title}
+                </h3>
+                <p className="max-w-xl text-base leading-relaxed text-[#161410]/80 lg:col-span-5">
+                  {text.body}
+                </p>
               </article>
             );
           })}
