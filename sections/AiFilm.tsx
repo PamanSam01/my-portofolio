@@ -1,21 +1,118 @@
 "use client";
 
-import { useState } from "react";
-import { Play, ArrowUpRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Play, ArrowUpRight, Pause } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { aiFilms } from "@/lib/data";
 
-function thumbnailFor(url: string): string | null {
-  const match = url.match(/[?&]v=([\w-]{6,})/);
-  return match ? `https://i.ytimg.com/vi/${match[1]}/maxresdefault.jpg` : null;
+type Film = {
+  id: string;
+  videoId: string;
+  title: string;
+  subtitle?: string;
+  category: { en: string; id: string };
+  venue: string;
+  status: { en: string; id: string };
+  description: { en: string; id: string };
+  url: string;
+  btsUrl?: string;
+  auto?: boolean;
+};
+
+function videoIdFor(url: string): string {
+  return url.match(/[?&]v=([\w-]{6,})/)?.[1] ?? "";
 }
+
+const curated: Film[] = aiFilms.map((f) => ({
+  id: f.id,
+  videoId: videoIdFor(f.url),
+  title: f.title,
+  subtitle: "subtitle" in f ? f.subtitle : undefined,
+  category: f.category,
+  venue: f.venue,
+  status: f.status,
+  description: f.description,
+  url: f.url,
+  btsUrl: "btsUrl" in f ? f.btsUrl : undefined,
+}));
+
+// Curated films and their BTS videos never reappear as auto-synced entries.
+const knownIds = new Set(
+  curated.flatMap((f) => [f.videoId, f.btsUrl ? videoIdFor(f.btsUrl) : ""])
+);
 
 export function AiFilm() {
   const { lang } = useLanguage();
   const isId = lang === "id";
   const [active, setActive] = useState(0);
-  const film = aiFilms[active];
-  const thumb = thumbnailFor(film.url);
+  const [preview, setPreview] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [autoFilms, setAutoFilms] = useState<Film[]>([]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Pull latest uploads from the channel RSS feed via /api/youtube.
+  // Anything not already curated is added automatically; on any failure
+  // the curated list renders as before.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/youtube")
+      .then((r) => (r.ok ? r.json() : { videos: [] }))
+      .then((data: { videos?: { videoId: string; title: string; url: string; published: string }[] }) => {
+        if (cancelled || !Array.isArray(data.videos)) return;
+        const fresh = data.videos
+          .filter((v) => v.videoId && !knownIds.has(v.videoId))
+          .slice(0, 6)
+          .map<Film>((v) => ({
+            id: `yt-${v.videoId}`,
+            videoId: v.videoId,
+            title: v.title,
+            category: { en: "YouTube upload", id: "Upload YouTube" },
+            venue: "YouTube • Mr SamWeb3",
+            status: { en: "Latest upload", id: "Upload terbaru" },
+            description: {
+              en: "New on the channel. Hover the still to preview, or open it on YouTube.",
+              id: "Baru di channel. Arahkan kursor ke still-nya untuk preview, atau buka di YouTube.",
+            },
+            url: v.url,
+            auto: true,
+          }));
+        setAutoFilms(fresh);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // New uploads first, then the curated filmography in its fixed order.
+  const films = useMemo(() => [...autoFilms, ...curated], [autoFilms]);
+  const film = films[Math.min(active, films.length - 1)];
+  const thumb = film.videoId
+    ? `https://i.ytimg.com/vi/${film.videoId}/maxresdefault.jpg`
+    : null;
+
+  const select = (i: number) => {
+    setActive(i);
+    setPreview(false);
+  };
+
+  const startPreview = () => {
+    if (!reducedMotion && film.videoId) setPreview(true);
+  };
+
+  const togglePreviewTouch = () => {
+    // Touch devices have no hover: tap the still to play/pause preview.
+    if (window.matchMedia("(hover: none)").matches && !reducedMotion) {
+      setPreview((p) => !p);
+    }
+  };
 
   return (
     <section id="films" className="bg-[#f4f4f1] text-[#111110]">
@@ -25,28 +122,28 @@ export function AiFilm() {
             {isId ? "Filmografi" : "Filmography"}
           </p>
           <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#111110]/55">
-            {String(active + 1).padStart(2, "0")}/05
+            {String(active + 1).padStart(2, "0")}/{String(films.length).padStart(2, "0")}
           </p>
         </div>
 
         <h2 className="font-serif-display mt-6 max-w-3xl text-4xl font-bold leading-[1.02] tracking-[-0.02em] sm:text-6xl">
-          {isId ? "Lima karya, satu benang merah." : "Five works, one through-line."}
+          {isId ? "Karya pilihan, satu benang merah." : "Selected works, one through-line."}
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#111110]/65">
           {isId
-            ? "Karakter yang konsisten antar-shot, dan breakdown proses untuk setiap karya utama. Pilih judulnya, klik still-nya untuk menonton."
-            : "Characters who stay consistent across shots, and a process breakdown for each main piece. Pick a title, click the still to watch."}
+            ? "Karakter yang konsisten antar-shot, dan breakdown proses untuk setiap karya utama. Arahkan kursor ke still-nya untuk preview, klik Tonton untuk membuka di YouTube. Upload baru di channel muncul otomatis di sini."
+            : "Characters who stay consistent across shots, and a process breakdown for each main piece. Hover the still to preview, click Watch to open on YouTube. New channel uploads appear here automatically."}
         </p>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Nova numbered index */}
           <ol className="lg:col-span-4">
-            {aiFilms.map((f, i) => (
+            {films.map((f, i) => (
               <li key={f.id} className="border-t border-[#111110]/12 last:border-b">
                 <button
                   type="button"
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
+                  onClick={() => select(i)}
+                  onMouseEnter={() => select(i)}
                   className="flex w-full items-baseline gap-4 py-4 text-left"
                   aria-pressed={i === active}
                 >
@@ -66,6 +163,11 @@ export function AiFilm() {
                   >
                     {f.title}
                   </span>
+                  {f.auto ? (
+                    <span className="font-mono-label shrink-0 text-[10px] uppercase tracking-[0.18em] text-[#e63312]">
+                      {isId ? "Baru" : "New"}
+                    </span>
+                  ) : null}
                 </button>
               </li>
             ))}
@@ -96,12 +198,11 @@ export function AiFilm() {
                 );
               })}
             </svg>
-            <a
-              href={film.url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <div
               className="group relative block overflow-hidden bg-[#111110] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
-              aria-label={`${isId ? "Tonton" : "Watch"} ${film.title}`}
+              onMouseEnter={startPreview}
+              onMouseLeave={() => setPreview(false)}
+              onClick={togglePreviewTouch}
             >
               {thumb ? (
                 <img
@@ -117,11 +218,34 @@ export function AiFilm() {
                   }}
                 />
               ) : null}
-              <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#e63312] px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.18em] text-white">
+              {preview && film.videoId ? (
+                <iframe
+                  key={`preview-${film.videoId}`}
+                  src={`https://www.youtube-nocookie.com/embed/${film.videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${film.videoId}&playsinline=1&rel=0&modestbranding=1`}
+                  title={`${film.title} preview`}
+                  className="absolute inset-0 h-full w-full"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : null}
+              <a
+                href={film.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#e63312] px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#111110]"
+                aria-label={`${isId ? "Tonton" : "Watch"} ${film.title} ${isId ? "di YouTube" : "on YouTube"}`}
+              >
                 <Play className="h-3 w-3 fill-current" />
                 {isId ? "Tonton" : "Watch"}
-              </span>
-            </a>
+              </a>
+              {preview ? (
+                <span className="pointer-events-none absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-[0.18em] text-white">
+                  <Pause className="h-3 w-3" />
+                  {isId ? "Preview" : "Preview"}
+                </span>
+              ) : null}
+            </div>
           </div>
 
           {/* spec column */}
@@ -131,7 +255,7 @@ export function AiFilm() {
             </p>
             <h3 className="font-serif-display mt-3 text-3xl font-bold leading-tight tracking-[-0.01em]">
               {film.title}
-              {"subtitle" in film && film.subtitle ? (
+              {film.subtitle ? (
                 <span className="block text-xl font-medium text-[#111110]/50">
                   {film.subtitle}
                 </span>
@@ -143,7 +267,7 @@ export function AiFilm() {
             <p className="mt-4 text-sm leading-relaxed text-[#111110]/75 sm:text-base">
               {film.description[isId ? "id" : "en"]}
             </p>
-            {"btsUrl" in film && film.btsUrl ? (
+            {film.btsUrl ? (
               <a
                 href={film.btsUrl}
                 target="_blank"
