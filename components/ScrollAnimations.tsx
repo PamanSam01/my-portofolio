@@ -77,8 +77,19 @@ export function ScrollAnimations() {
     // Camera lens: dial rotates like a focus ring while the video
     // container zooms up from small/blurred to full size/sharp
     animations.push(
-      animate(".aperture-dial", {
+      animate(".lens-ring", {
         rotate: [0, 260],
+        ease: "linear",
+        autoplay: onScroll({
+          target: "#films",
+          enter: "end start",
+          leave: "center center",
+          sync: true,
+        }),
+      }),
+      animate(".lens-iris", {
+        rotate: [0, -70],
+        scale: [0.55, 1.12],
         ease: "linear",
         autoplay: onScroll({
           target: "#films",

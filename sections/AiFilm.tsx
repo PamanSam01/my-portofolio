@@ -178,25 +178,64 @@ export function AiFilm() {
             <svg
               aria-hidden="true"
               viewBox="0 0 200 200"
-              className="aperture-dial pointer-events-none absolute inset-0 h-full w-full text-[#111110]/25"
+              className="pointer-events-none absolute inset-0 h-full w-full"
             >
-              <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" strokeWidth="0.4" />
-              {Array.from({ length: 72 }).map((_, i) => {
-                const a = (i * Math.PI) / 36;
-                const long = i % 6 === 0;
-                const r1 = long ? 88 : 93;
-                return (
-                  <line
+              <defs>
+                <radialGradient id="lens-glass" cx="38%" cy="32%" r="75%">
+                  <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.35" />
+                  <stop offset="45%" stopColor="#0ea5e9" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#020617" stopOpacity="0.55" />
+                </radialGradient>
+                <path id="lens-text-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
+              </defs>
+              {/* barrel */}
+              <circle cx="100" cy="100" r="98" fill="#111110" />
+              <circle cx="100" cy="100" r="98" fill="none" stroke="#3f3f3c" strokeWidth="1.2" />
+              <circle cx="100" cy="100" r="90" fill="none" stroke="#2a2a28" strokeWidth="5" />
+              {/* knurled focus ring (rotates with scroll) */}
+              <g className="lens-ring" style={{ transformOrigin: "100px 100px" }}>
+                {Array.from({ length: 90 }).map((_, i) => {
+                  const a = (i * Math.PI) / 45;
+                  const long = i % 5 === 0;
+                  const r1 = long ? 86 : 89;
+                  return (
+                    <line
+                      key={i}
+                      x1={100 + r1 * Math.cos(a)}
+                      y1={100 + r1 * Math.sin(a)}
+                      x2={100 + 94 * Math.cos(a)}
+                      y2={100 + 94 * Math.sin(a)}
+                      stroke={long ? "#d6d3cd" : "#57534e"}
+                      strokeWidth={long ? 1.1 : 0.7}
+                    />
+                  );
+                })}
+                <circle cx="100" cy="7" r="2.4" fill="#e63312" />
+              </g>
+              {/* engraved markings */}
+              <text fontSize="6.2" letterSpacing="2.2" fill="#a8a29e" fontFamily="monospace">
+                <textPath href="#lens-text-path">
+                  MR SAMWEB3 · AI FILM LENS · 35MM · 1:1.8 · Ø82 ·
+                </textPath>
+              </text>
+              <circle cx="100" cy="100" r="76" fill="none" stroke="#44403c" strokeWidth="1" />
+              {/* aperture iris blades (open with scroll) */}
+              <g className="lens-iris" style={{ transformOrigin: "100px 100px" }}>
+                {Array.from({ length: 9 }).map((_, i) => (
+                  <path
                     key={i}
-                    x1={100 + r1 * Math.cos(a)}
-                    y1={100 + r1 * Math.sin(a)}
-                    x2={100 + 97 * Math.cos(a)}
-                    y2={100 + 97 * Math.sin(a)}
-                    stroke="currentColor"
-                    strokeWidth="0.6"
+                    d="M100,100 L100,28 A72,72 0 0,1 146,44 Z"
+                    fill="#1c1917"
+                    stroke="#44403c"
+                    strokeWidth="0.8"
+                    transform={`rotate(${i * 40} 100 100)`}
                   />
-                );
-              })}
+                ))}
+              </g>
+              {/* glass */}
+              <circle cx="100" cy="100" r="72" fill="url(#lens-glass)" />
+              <ellipse cx="72" cy="58" rx="30" ry="13" fill="#ffffff" opacity="0.14" transform="rotate(-32 72 58)" />
+              <circle cx="100" cy="100" r="72" fill="none" stroke="#0ea5e9" strokeOpacity="0.35" strokeWidth="1" />
             </svg>
             <div className="absolute left-1/2 top-1/2 w-[82%] -translate-x-1/2 -translate-y-1/2">
             <div
