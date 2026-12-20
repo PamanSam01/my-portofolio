@@ -137,7 +137,7 @@ export function AiFilm() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Nova numbered index */}
-          <ol className="film-index-scroll max-h-[26rem] overflow-y-auto overscroll-contain pr-3 lg:col-span-4 lg:max-h-[30rem]">
+          <ol className="film-index-scroll max-h-[19rem] overflow-y-auto overscroll-contain pr-3 lg:col-span-4 lg:max-h-[21.5rem]">
             {films.map((f, i) => (
               <li key={f.id} className="border-t border-[#111110]/12 last:border-b">
                 <button
