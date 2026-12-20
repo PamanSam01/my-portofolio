@@ -47,7 +47,7 @@ export function Hero() {
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
                 Mr SamWeb3 · @MrSamweb3
               </p>
-              <h1 className="font-serif-display mt-5 text-[13.5vw] font-extrabold leading-[0.95] tracking-[-0.015em] sm:text-7xl lg:text-[5.6rem]">
+              <h1 className="anim-hero-title font-serif-display mt-5 text-[13.5vw] font-extrabold leading-[0.95] tracking-[-0.015em] sm:text-7xl lg:text-[5.6rem]">
                 {isId ? (
                   <>
                     Film pendek AI
@@ -62,7 +62,7 @@ export function Hero() {
                   </>
                 )}
               </h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
+              <p className="anim-hero-sub mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
                 {isId
                   ? "Empat submission Chroma Awards Season 2 saya sudah disetujui — dua film utama, dua breakdown behind-the-scenes. Dulu mekanik otomotif, sekarang menyutradarai karakter yang tidak pernah ada."
                   : "Four of my Chroma Awards Season 2 submissions are approved — two main films, two behind-the-scenes breakdowns. I used to fix cars; now I direct characters who never existed."}
@@ -92,7 +92,7 @@ export function Hero() {
                 href="https://www.youtube.com/watch?v=6U7qCs5gvD4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden rounded-3xl lg:-mr-12 lg:mt-4"
+                className="anim-hero-still group relative block overflow-hidden rounded-3xl lg:-mr-12 lg:mt-4"
                 aria-label="Watch THE LAST TUNER on YouTube"
               >
                 <img
@@ -112,7 +112,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 lg:-mt-20 lg:max-w-3xl">
+          <div className="anim-proof relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 lg:-mt-20 lg:max-w-3xl">
             {proofCards.map((card) => (
               <div
                 key={card.title ?? card.titleEn}

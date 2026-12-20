@@ -22,7 +22,7 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="font-serif-display translate-y-[16%] whitespace-nowrap text-center text-[13vw] font-extrabold uppercase leading-[0.82] tracking-[-0.03em] text-white"
+        className="anim-wordmark font-serif-display translate-y-[16%] whitespace-nowrap text-center text-[13vw] font-extrabold uppercase leading-[0.82] tracking-[-0.03em] text-white"
       >
         Mr Sam<span className="text-[#e63312]">Web3</span>
       </p>

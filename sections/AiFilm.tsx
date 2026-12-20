@@ -178,7 +178,7 @@ export function AiFilm() {
             <svg
               aria-hidden="true"
               viewBox="0 0 200 200"
-              className="pointer-events-none absolute inset-0 h-full w-full text-[#111110]/25"
+              className="aperture-dial pointer-events-none absolute inset-0 h-full w-full text-[#111110]/25"
             >
               <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" strokeWidth="0.4" />
               {Array.from({ length: 72 }).map((_, i) => {
