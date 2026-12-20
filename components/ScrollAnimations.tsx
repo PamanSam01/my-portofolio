@@ -42,16 +42,6 @@ export function ScrollAnimations() {
 
     // Hero parallax, synced to scroll
     animations.push(
-      animate(".anim-hero-title", {
-        x: [0, -110],
-        opacity: [1, 0.15],
-        ease: "linear",
-        autoplay: onScroll({
-          target: "#home",
-          enter: "start start",
-          leave: "end end",
-          sync: true,
-        }),
       }),
       animate(".hero-lens-stage img", {
         y: [-40, 70],
