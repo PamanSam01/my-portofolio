@@ -57,7 +57,7 @@ export function ScrollAnimations() {
         autoplay: onScroll({
           target: "#home",
           enter: "start start",
-          leave: "end start",
+          leave: "start end",
           sync: true,
         }),
       }),
@@ -68,7 +68,7 @@ export function ScrollAnimations() {
         autoplay: onScroll({
           target: "#home",
           enter: "start start",
-          leave: "end start",
+          leave: "start end",
           sync: true,
         }),
       })
@@ -81,8 +81,8 @@ export function ScrollAnimations() {
         ease: "linear",
         autoplay: onScroll({
           target: "#films",
-          enter: "start end",
-          leave: "end start",
+          enter: "end start",
+          leave: "start end",
           sync: true,
         }),
       })
@@ -96,7 +96,7 @@ export function ScrollAnimations() {
       observers.push(
         onScroll({
           target: el as HTMLElement,
-          enter: "start end-=80",
+          enter: "end-=80 start",
           repeat: false,
           onEnter: () => {
             animations.push(
@@ -116,7 +116,7 @@ export function ScrollAnimations() {
     observers.push(
       onScroll({
         target: "#films",
-        enter: "start end-=140",
+        enter: "end-=140 start",
         repeat: false,
         onEnter: () => {
           animations.push(
@@ -139,7 +139,7 @@ export function ScrollAnimations() {
         ease: "linear",
         autoplay: onScroll({
           target: "footer",
-          enter: "start end",
+          enter: "end start",
           leave: "end end",
           sync: true,
         }),
