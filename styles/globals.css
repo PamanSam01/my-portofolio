@@ -63,3 +63,23 @@
 .film-still {
   animation: film-still-in 450ms ease-out;
 }
+
+/* Light theme: invert section surfaces, counter-invert media so stills
+   and the logo keep their real colors. Header stays unfiltered so its
+   fixed positioning keeps working. */
+html[data-theme="light"] body {
+  background-color: #f4f4f1;
+}
+html[data-theme="light"] main > section,
+html[data-theme="light"] main > footer {
+  filter: invert(1) hue-rotate(180deg);
+}
+html[data-theme="light"] main > section img,
+html[data-theme="light"] main > section iframe,
+html[data-theme="light"] main > footer img {
+  filter: invert(1) hue-rotate(180deg);
+}
+main > section,
+main > footer {
+  transition: filter 300ms ease;
+}

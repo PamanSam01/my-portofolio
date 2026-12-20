@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LanguageToggle } from "./LanguageToggle";
 import { logoDataUri } from "@/lib/logo";
@@ -18,6 +18,37 @@ export function FloatingNav() {
   const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("films");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("theme");
+    const initial =
+      saved === "light" || saved === "dark"
+        ? saved
+        : window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+    setTheme(initial);
+    document.documentElement.dataset.theme = initial;
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("theme", next);
+  };
+
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      className="grid h-8 w-8 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+    >
+      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -61,6 +92,7 @@ export function FloatingNav() {
         </nav>
 
         <div className="hidden items-center gap-4 rounded-full bg-[#141412]/90 py-1.5 pl-5 pr-1.5 text-white backdrop-blur md:flex">
+          {themeButton}
           <LanguageToggle />
           <a
             href="mailto:mrsamweb3@gmail.com"
@@ -71,6 +103,7 @@ export function FloatingNav() {
         </div>
 
         <div className="flex items-center gap-3 rounded-full bg-[#141412]/90 px-4 py-1.5 text-white backdrop-blur md:hidden">
+          {themeButton}
           <LanguageToggle />
           <button
             type="button"

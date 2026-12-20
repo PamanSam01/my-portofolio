@@ -4,10 +4,10 @@ import { NextResponse } from "next/server";
 // Reads the channel's public YouTube RSS feed (no API key needed) and
 // returns the latest uploads. The client merges these with the curated
 // film list in lib/data.ts and deduplicates by video ID.
-// Cached for 1 hour, so a new upload appears within about an hour
+// Cached for 5 minutes, so a new upload appears within a few minutes
 // (YouTube's own RSS feed can also lag a little after publishing).
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 const HANDLE = "Mrsamweb3";
 const FEED_LIMIT = 15;
@@ -76,7 +76,7 @@ export async function GET() {
   try {
     const res = await fetch(
       `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return NextResponse.json({ videos: [] }, { status: 200 });
     const videos = parseFeed(await res.text());
@@ -84,7 +84,7 @@ export async function GET() {
       { videos },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
         },
       }
     );
