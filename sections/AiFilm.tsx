@@ -137,14 +137,14 @@ export function AiFilm() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Nova numbered index */}
-          <ol className="lg:col-span-4">
+          <ol className="film-index-scroll max-h-[26rem] overflow-y-auto overscroll-contain pr-3 lg:col-span-4 lg:max-h-[30rem]">
             {films.map((f, i) => (
               <li key={f.id} className="border-t border-[#111110]/12 last:border-b">
                 <button
                   type="button"
                   onClick={() => select(i)}
                   onMouseEnter={() => select(i)}
-                  className="flex w-full items-baseline gap-4 py-4 text-left"
+                  className="flex w-full items-baseline gap-4 py-4 text-left" title={f.title}
                   aria-pressed={i === active}
                 >
                   <span
@@ -155,7 +155,7 @@ export function AiFilm() {
                     {String(i + 1).padStart(3, "0")}
                   </span>
                   <span
-                    className={`font-serif-display text-xl leading-tight transition-colors sm:text-2xl ${
+                    className={`font-serif-display min-w-0 flex-1 truncate text-xl leading-tight transition-colors sm:text-2xl ${
                       i === active
                         ? "font-bold text-[#111110]"
                         : "font-medium text-[#111110]/35 hover:text-[#111110]/70"

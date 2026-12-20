@@ -83,3 +83,20 @@ main > section,
 main > footer {
   transition: filter 300ms ease;
 }
+
+/* Film index: own scroll area so long auto-synced titles never stretch
+   the section. Thin scrollbar, red thumb. */
+.film-index-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #e63312 transparent;
+}
+.film-index-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.film-index-scroll::-webkit-scrollbar-thumb {
+  background: #e63312;
+  border-radius: 999px;
+}
+.film-index-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
