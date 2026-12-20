@@ -198,8 +198,9 @@ export function AiFilm() {
                 );
               })}
             </svg>
+            <div className="absolute left-1/2 top-1/2 w-[82%] -translate-x-1/2 -translate-y-1/2">
             <div
-              className="group absolute left-1/2 top-1/2 block w-[82%] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[#111110] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
+              className="lens-stage group relative block overflow-hidden bg-[#111110] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
               onMouseEnter={startPreview}
               onMouseLeave={() => setPreview(false)}
               onClick={togglePreviewTouch}
@@ -245,6 +246,7 @@ export function AiFilm() {
                   {isId ? "Preview" : "Preview"}
                 </span>
               ) : null}
+            </div>
             </div>
           </div>
 

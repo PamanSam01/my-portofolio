@@ -74,15 +74,28 @@ export function ScrollAnimations() {
       })
     );
 
-    // Aperture dial rotates like a focus ring while Films scrolls through
+    // Camera lens: dial rotates like a focus ring while the video
+    // container zooms up from small/blurred to full size/sharp
     animations.push(
       animate(".aperture-dial", {
-        rotate: [0, 220],
+        rotate: [0, 260],
         ease: "linear",
         autoplay: onScroll({
           target: "#films",
           enter: "end start",
-          leave: "start end",
+          leave: "center center",
+          sync: true,
+        }),
+      }),
+      animate(".lens-stage", {
+        scale: [0.42, 1],
+        opacity: [0.3, 1],
+        filter: ["blur(10px)", "blur(0px)"],
+        ease: "linear",
+        autoplay: onScroll({
+          target: "#films",
+          enter: "end start",
+          leave: "center center",
           sync: true,
         }),
       })
