@@ -51,24 +51,24 @@ export function ScrollAnimations() {
     // Hero parallax, synced to scroll
     animations.push(
       animate(".anim-hero-title", {
-        x: [0, -70],
-        opacity: [1, 0.25],
+        x: [0, -110],
+        opacity: [1, 0.15],
         ease: "linear",
         autoplay: onScroll({
           target: "#home",
-          enter: "top top",
-          leave: "bottom top",
+          enter: "start start",
+          leave: "end start",
           sync: true,
         }),
       }),
       animate(".anim-hero-still img", {
-        y: [-24, 44],
+        y: [-40, 70],
         scale: [1.12, 1.12],
         ease: "linear",
         autoplay: onScroll({
           target: "#home",
-          enter: "top top",
-          leave: "bottom top",
+          enter: "start start",
+          leave: "end start",
           sync: true,
         }),
       })
@@ -77,12 +77,12 @@ export function ScrollAnimations() {
     // Aperture dial rotates like a focus ring while Films scrolls through
     animations.push(
       animate(".aperture-dial", {
-        rotate: [0, 140],
+        rotate: [0, 220],
         ease: "linear",
         autoplay: onScroll({
           target: "#films",
-          enter: "top bottom",
-          leave: "bottom top",
+          enter: "start end",
+          leave: "end start",
           sync: true,
         }),
       })
@@ -96,7 +96,7 @@ export function ScrollAnimations() {
       observers.push(
         onScroll({
           target: el as HTMLElement,
-          enter: "bottom-=60 top",
+          enter: "start end-=80",
           repeat: false,
           onEnter: () => {
             animations.push(
@@ -116,7 +116,7 @@ export function ScrollAnimations() {
     observers.push(
       onScroll({
         target: "#films",
-        enter: "bottom-=120 top",
+        enter: "start end-=140",
         repeat: false,
         onEnter: () => {
           animations.push(
@@ -139,8 +139,8 @@ export function ScrollAnimations() {
         ease: "linear",
         autoplay: onScroll({
           target: "footer",
-          enter: "top bottom",
-          leave: "bottom bottom",
+          enter: "start end",
+          leave: "end end",
           sync: true,
         }),
       })
