@@ -42,32 +42,6 @@ export function Hero() {
         </div>
 
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a09] text-[#f7f7f4] sm:rounded-[2.5rem]">
-          {/* aperture ring, Nova dial motif */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 200 200"
-            className="pointer-events-none absolute -right-24 top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 text-white/15 lg:block"
-          >
-            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 4" />
-            {Array.from({ length: 60 }).map((_, i) => {
-              const a = (i * Math.PI) / 30;
-              const long = i % 5 === 0;
-              const r1 = long ? 86 : 91;
-              return (
-                <line
-                  key={i}
-                  x1={100 + r1 * Math.cos(a)}
-                  y1={100 + r1 * Math.sin(a)}
-                  x2={100 + 96 * Math.cos(a)}
-                  y2={100 + 96 * Math.sin(a)}
-                  stroke="currentColor"
-                  strokeWidth="0.7"
-                />
-              );
-            })}
-          </svg>
-
           <div className="relative grid gap-10 px-6 pb-8 pt-10 sm:px-12 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pb-12">
             <div className="lg:col-span-7 lg:pr-6">
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
