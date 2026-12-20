@@ -186,12 +186,30 @@ export function AiFilm() {
                   <stop offset="45%" stopColor="#0ea5e9" stopOpacity="0.12" />
                   <stop offset="100%" stopColor="#020617" stopOpacity="0.55" />
                 </radialGradient>
+                <radialGradient id="lens-barrel" cx="35%" cy="28%" r="85%">
+                  <stop offset="0%" stopColor="#57534e" />
+                  <stop offset="38%" stopColor="#292524" />
+                  <stop offset="72%" stopColor="#0c0a09" />
+                  <stop offset="100%" stopColor="#1c1917" />
+                </radialGradient>
+                <linearGradient id="lens-sheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.28" />
+                  <stop offset="35%" stopColor="#ffffff" stopOpacity="0" />
+                  <stop offset="78%" stopColor="#ffffff" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0.14" />
+                </linearGradient>
+                <pattern id="lens-knurl" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="4" height="4" fill="#1c1917" />
+                  <path d="M0,0 L4,4 M4,0 L0,4" stroke="#44403c" strokeWidth="1.1" />
+                </pattern>
                 <path id="lens-text-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
               </defs>
               {/* barrel */}
-              <circle cx="100" cy="100" r="98" fill="#111110" />
+              <circle cx="100" cy="100" r="98" fill="url(#lens-barrel)" />
               <circle cx="100" cy="100" r="98" fill="none" stroke="#3f3f3c" strokeWidth="1.2" />
-              <circle cx="100" cy="100" r="90" fill="none" stroke="#2a2a28" strokeWidth="5" />
+              <circle cx="100" cy="100" r="91" fill="none" stroke="url(#lens-knurl)" strokeWidth="9" />
+              <circle cx="100" cy="100" r="95.5" fill="none" stroke="#78716c" strokeOpacity="0.55" strokeWidth="0.8" />
+              <circle cx="100" cy="100" r="86.5" fill="none" stroke="#000000" strokeOpacity="0.8" strokeWidth="1.4" />
               {/* knurled focus ring (rotates with scroll) */}
               <g className="lens-ring" style={{ transformOrigin: "100px 100px" }}>
                 {Array.from({ length: 90 }).map((_, i) => {
@@ -224,9 +242,9 @@ export function AiFilm() {
                 {Array.from({ length: 9 }).map((_, i) => (
                   <path
                     key={i}
-                    d="M100,100 L100,28 A72,72 0 0,1 146,44 Z"
-                    fill="#1c1917"
-                    stroke="#44403c"
+                    d="M100,100 Q118,58 100,28 A72,72 0 0,1 150,48 Q118,66 100,100 Z"
+                    fill="#0c0a09" fillOpacity="0.92"
+                    stroke="#57534e"
                     strokeWidth="0.8"
                     transform={`rotate(${i * 40} 100 100)`}
                   />
@@ -236,6 +254,8 @@ export function AiFilm() {
               <circle cx="100" cy="100" r="72" fill="url(#lens-glass)" />
               <ellipse cx="72" cy="58" rx="30" ry="13" fill="#ffffff" opacity="0.14" transform="rotate(-32 72 58)" />
               <circle cx="100" cy="100" r="72" fill="none" stroke="#0ea5e9" strokeOpacity="0.35" strokeWidth="1" />
+              <circle cx="100" cy="100" r="98" fill="url(#lens-sheen)" />
+              <ellipse cx="58" cy="40" rx="42" ry="15" fill="#ffffff" opacity="0.10" transform="rotate(-28 58 40)" />
             </svg>
             <div className="absolute left-1/2 top-1/2 w-[82%] -translate-x-1/2 -translate-y-1/2">
             <div
