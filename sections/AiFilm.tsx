@@ -174,11 +174,11 @@ export function AiFilm() {
           </ol>
 
           {/* stage with aperture dial */}
-          <div className="relative lg:col-span-5">
+          <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center lg:col-span-5">
             <svg
               aria-hidden="true"
               viewBox="0 0 200 200"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[115%] -translate-x-1/2 -translate-y-1/2 text-[#111110]/20"
+              className="pointer-events-none absolute inset-0 h-full w-full text-[#111110]/25"
             >
               <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" strokeWidth="0.4" />
               {Array.from({ length: 72 }).map((_, i) => {
@@ -199,7 +199,7 @@ export function AiFilm() {
               })}
             </svg>
             <div
-              className="group relative block overflow-hidden bg-[#111110] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
+              className="group absolute left-1/2 top-1/2 block w-[82%] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[#111110] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
               onMouseEnter={startPreview}
               onMouseLeave={() => setPreview(false)}
               onClick={togglePreviewTouch}
