@@ -42,7 +42,6 @@ export function ScrollAnimations() {
 
     // Hero parallax, synced to scroll
     animations.push(
-      }),
       animate(".hero-lens-stage img", {
         y: [-40, 70],
         scale: [1.12, 1.12],

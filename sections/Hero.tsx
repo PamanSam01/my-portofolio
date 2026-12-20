@@ -90,7 +90,7 @@ export function Hero() {
 
             <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center lg:col-span-5">
               <img src={LENS_IMG} alt="" aria-hidden="true" className="hero-lens-photo pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_35px_50px_rgba(0,0,0,0.55)]" />
-              <div className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2">
+              <div className="absolute left-1/2 top-1/2 w-[63%] -translate-x-1/2 -translate-y-1/2">
                 <a
                   href="https://www.youtube.com/watch?v=6U7qCs5gvD4"
                   target="_blank"
