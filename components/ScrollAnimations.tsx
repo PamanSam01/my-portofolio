@@ -31,14 +31,6 @@ export function ScrollAnimations() {
         duration: 900,
         ease: "outExpo",
       }),
-      animate(".anim-hero-still", {
-        opacity: [0, 1],
-        scale: [0.94, 1],
-        y: [60, 0],
-        delay: 260,
-        duration: 1200,
-        ease: "outExpo",
-      }),
       animate(".anim-proof > div", {
         opacity: [0, 1],
         y: [36, 0],
@@ -61,7 +53,7 @@ export function ScrollAnimations() {
           sync: true,
         }),
       }),
-      animate(".anim-hero-still img", {
+      animate(".hero-lens-stage img", {
         y: [-40, 70],
         scale: [1.12, 1.12],
         ease: "linear",
@@ -74,39 +66,41 @@ export function ScrollAnimations() {
       })
     );
 
-    // Camera lens: dial rotates like a focus ring while the video
-    // container zooms up from small/blurred to full size/sharp
+    // Camera lens in the hero: focus ring rotates and iris opens
+    // while the video container zooms from small/blurred to full/sharp
+    const lensScroll = {
+      target: "#home",
+      enter: "start start",
+      leave: "start end",
+      sync: true,
+    } as const;
     animations.push(
-      animate(".lens-ring", {
+      animate(".hero-lens-ring", {
         rotate: [0, 260],
         ease: "linear",
-        autoplay: onScroll({
-          target: "#films",
-          enter: "end start",
-          leave: "center center",
-          sync: true,
-        }),
+        autoplay: onScroll({ ...lensScroll }),
       }),
-      animate(".lens-iris", {
+      animate(".hero-lens-iris", {
         rotate: [0, -70],
         scale: [0.55, 1.12],
         ease: "linear",
-        autoplay: onScroll({
-          target: "#films",
-          enter: "end start",
-          leave: "center center",
-          sync: true,
-        }),
+        autoplay: onScroll({ ...lensScroll }),
       }),
-      animate(".lens-stage", {
+      animate(".hero-lens-stage", {
         scale: [0.42, 1],
-        opacity: [0.3, 1],
+        opacity: [0.35, 1],
         filter: ["blur(10px)", "blur(0px)"],
+        ease: "linear",
+        autoplay: onScroll({ ...lensScroll }),
+      }),
+      // Films dial keeps a gentle rotation
+      animate(".aperture-dial", {
+        rotate: [0, 140],
         ease: "linear",
         autoplay: onScroll({
           target: "#films",
           enter: "end start",
-          leave: "center center",
+          leave: "start end",
           sync: true,
         }),
       })

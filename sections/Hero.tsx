@@ -2,6 +2,7 @@
 
 import { Play, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { CameraLens } from "@/components/CameraLens";
 
 const proofCards = [
   {
@@ -87,28 +88,31 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="relative lg:col-span-5">
-              <a
-                href="https://www.youtube.com/watch?v=6U7qCs5gvD4"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="anim-hero-still group relative block overflow-hidden rounded-3xl lg:-mr-12 lg:mt-4"
-                aria-label="Watch THE LAST TUNER on YouTube"
-              >
-                <img
-                  src="https://i.ytimg.com/vi/6U7qCs5gvD4/maxresdefault.jpg"
-                  alt="Still from THE LAST TUNER"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-[5/4]"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src =
-                      "https://i.ytimg.com/vi/6U7qCs5gvD4/hqdefault.jpg";
-                  }}
-                />
-                <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.18em] text-white backdrop-blur">
-                  <Play className="h-3 w-3 fill-current" />
-                  The Last Tuner — 2:03
-                </span>
-              </a>
+            <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center lg:col-span-5">
+              <CameraLens prefix="hero-lens" />
+              <div className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2">
+                <a
+                  href="https://www.youtube.com/watch?v=6U7qCs5gvD4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-lens-stage group relative block overflow-hidden rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)]"
+                  aria-label="Watch THE LAST TUNER on YouTube"
+                >
+                  <img
+                    src="https://i.ytimg.com/vi/6U7qCs5gvD4/maxresdefault.jpg"
+                    alt="Still from THE LAST TUNER"
+                    className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        "https://i.ytimg.com/vi/6U7qCs5gvD4/hqdefault.jpg";
+                    }}
+                  />
+                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-black/70 px-3.5 py-1.5 font-mono-label text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur">
+                    <Play className="h-3 w-3 fill-current" />
+                    The Last Tuner — 2:03
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
 
