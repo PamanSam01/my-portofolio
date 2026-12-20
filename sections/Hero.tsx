@@ -2,7 +2,7 @@
 
 import { Play, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { CameraLens } from "@/components/CameraLens";
+import { LENS_IMG } from "@/lib/lens";
 
 const proofCards = [
   {
@@ -31,8 +31,8 @@ export function Hero() {
   const isId = lang === "id";
 
   return (
-    <section id="home" className="bg-[#e63312] px-3 pb-3 pt-[5.25rem] sm:px-5 sm:pb-5">
-      <div className="mx-auto max-w-[1500px]">
+    <section id="home" className="relative bg-[#e63312] px-3 pb-3 pt-[5.25rem] sm:px-5 sm:pb-5" style={{ height: "270vh" }}>
+      <div className="sticky top-[5.25rem] mx-auto max-w-[1500px]">
         <div className="flex items-baseline justify-between px-2 pb-3 text-black">
           <p className="font-mono-label text-[11px] font-medium uppercase tracking-[0.22em]">
             ● {isId ? "Pembuat film AI" : "AI Filmmaker"}
@@ -89,7 +89,7 @@ export function Hero() {
             </div>
 
             <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center lg:col-span-5">
-              <div className="lens-wrap absolute inset-0"><CameraLens prefix="hero-lens" /></div>
+              <img src={LENS_IMG} alt="" aria-hidden="true" className="hero-lens-photo pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_35px_50px_rgba(0,0,0,0.55)]" />
               <div className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2">
                 <a
                   href="https://www.youtube.com/watch?v=6U7qCs5gvD4"

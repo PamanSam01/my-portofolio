@@ -49,7 +49,7 @@ export function ScrollAnimations() {
         autoplay: onScroll({
           target: "#home",
           enter: "start start",
-          leave: "start end",
+          leave: "end end",
           sync: true,
         }),
       }),
@@ -60,7 +60,7 @@ export function ScrollAnimations() {
         autoplay: onScroll({
           target: "#home",
           enter: "start start",
-          leave: "start end",
+          leave: "end end",
           sync: true,
         }),
       })
@@ -71,25 +71,19 @@ export function ScrollAnimations() {
     const lensScroll = {
       target: "#home",
       enter: "start start",
-      leave: "35% center",
+      leave: "end end",
       sync: true,
     } as const;
     animations.push(
-      animate(".hero-lens-ring", {
-        rotate: [0, 260],
-        ease: "linear",
-        autoplay: onScroll({ ...lensScroll }),
-      }),
-      animate(".hero-lens-iris", {
-        rotate: [0, -70],
-        scale: [0.55, 1.12],
+      animate(".hero-lens-photo", {
+        rotate: [0, 55],
         ease: "linear",
         autoplay: onScroll({ ...lensScroll }),
       }),
       animate(".hero-lens-stage", {
-        scale: [0.42, 1],
-        opacity: [0.35, 1],
-        filter: ["blur(10px)", "blur(0px)"],
+        scale: [0.22, 1],
+        opacity: [0, 1],
+        filter: ["blur(14px)", "blur(0px)"],
         ease: "linear",
         autoplay: onScroll({ ...lensScroll }),
       }),
