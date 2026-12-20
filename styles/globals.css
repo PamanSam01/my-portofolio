@@ -100,3 +100,8 @@ main > footer {
 .film-index-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* keep the lens barrel black in light theme */
+html[data-theme="light"] .camera-lens {
+  filter: invert(1) hue-rotate(180deg);
+}

@@ -71,7 +71,7 @@ export function ScrollAnimations() {
     const lensScroll = {
       target: "#home",
       enter: "start start",
-      leave: "start end",
+      leave: "35% center",
       sync: true,
     } as const;
     animations.push(

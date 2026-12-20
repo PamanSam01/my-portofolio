@@ -7,7 +7,7 @@ export function CameraLens({ prefix }: { prefix: string }) {
 <svg
   aria-hidden="true"
   viewBox="0 0 200 200"
-  className="pointer-events-none absolute inset-0 h-full w-full"
+  className="camera-lens pointer-events-none absolute inset-0 h-full w-full"
 >
   <defs>
     <radialGradient id={`${prefix}-lens-glass`} cx="38%" cy="32%" r="75%">
