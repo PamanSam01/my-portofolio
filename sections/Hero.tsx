@@ -95,7 +95,7 @@ export function Hero() {
                   href="https://www.youtube.com/watch?v=6U7qCs5gvD4"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hero-lens-stage group relative block overflow-hidden rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)]"
+                  className="hero-lens-stage group relative block origin-center overflow-hidden rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)]"
                   aria-label="Watch THE LAST TUNER on YouTube"
                 >
                   <img
