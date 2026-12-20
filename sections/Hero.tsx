@@ -89,7 +89,7 @@ export function Hero() {
             </div>
 
             <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center lg:col-span-5">
-              <CameraLens prefix="hero-lens" />
+              <div className="lens-wrap absolute inset-0"><CameraLens prefix="hero-lens" /></div>
               <div className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2">
                 <a
                   href="https://www.youtube.com/watch?v=6U7qCs5gvD4"

@@ -102,6 +102,6 @@ main > footer {
 }
 
 /* keep the lens barrel black in light theme */
-html[data-theme="light"] main > section svg.camera-lens {
+html[data-theme="light"] main > section .lens-wrap {
   filter: invert(1) hue-rotate(180deg) !important;
 }
