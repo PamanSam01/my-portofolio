@@ -72,7 +72,7 @@ export function FloatingNav() {
       <div className="mx-auto flex h-[4.5rem] max-w-[1500px] items-center justify-between px-4 sm:px-8">
         <a href="#home" className="flex items-center gap-2 rounded-full bg-[#141412]/90 py-1.5 pl-1.5 pr-4 text-white backdrop-blur">
           <img src={logoDataUri} alt="Mr SamWeb3 logo" className="h-8 w-8 rounded-full object-cover" />
-          <span className="text-base font-semibold tracking-tight">Mr SamWeb3</span>
+          <span className="whitespace-nowrap text-sm font-semibold tracking-tight sm:text-base">Mr SamWeb3</span>
         </a>
 
         <nav className="hidden items-center gap-1 rounded-full bg-[#1c1c1a]/90 p-1.5 backdrop-blur lg:flex">
