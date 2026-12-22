@@ -28,6 +28,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export function CameraAssembly() {
   const mountRef = useRef<HTMLDivElement>(null);
   const [opacity, setOpacity] = useState(1);
+  const [stage, setStage] = useState(0);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -108,7 +109,7 @@ export function CameraAssembly() {
     const sensor = mesh(new THREE.PlaneGeometry(0.92, 0.62), sensorMat);
     sensor.position.z = 0.09;
     board.add(sensor);
-    add(board, [0.25, -0.15, 0.18], [0.25, -1.85, -0.4], 0, 0.22);
+    add(board, [0.25, -0.15, 0.18], [0.25, -0.15, -2.2], 0, 0.22);
 
     // Metal mount ring around the sensor
     const mountRing = new THREE.Group();
@@ -118,11 +119,11 @@ export function CameraAssembly() {
     throat.rotation.x = Math.PI / 2;
     throat.position.z = -0.12;
     mountRing.add(throat);
-    add(mountRing, [0.25, -0.15, 0.62], [0.25, 0.35, 1.6], 0.1, 0.34);
+    add(mountRing, [0.25, -0.15, 0.62], [0.25, -0.15, 2.4], 0.1, 0.34);
 
     // Main body shell
     const body = mesh(new RoundedBoxGeometry(4.5, 2.9, 1.05, 5, 0.32), bodyMat);
-    add(body, [0, -0.25, -0.25], [0, -0.25, -2.6], 0.22, 0.46);
+    add(body, [0, -0.25, -0.25], [0, -0.25, -1.1], 0.22, 0.46);
 
     // Grip (left) with red stripe
     const grip = new THREE.Group();
@@ -131,11 +132,11 @@ export function CameraAssembly() {
     stripe.position.set(0, 0.95, 0.55);
     stripe.rotation.z = Math.PI;
     grip.add(stripe);
-    add(grip, [-2.05, -0.3, 0.05], [-4.3, -0.3, 0.4], 0.3, 0.54);
+    add(grip, [-2.05, -0.3, 0.05], [-3.6, -0.3, 0.9], 0.3, 0.54);
 
     // Right shell
     const side = mesh(new RoundedBoxGeometry(0.85, 2.7, 1.1, 5, 0.34), bodyMat);
-    add(side, [2.15, -0.3, -0.15], [4.35, -0.3, 0.2], 0.34, 0.58);
+    add(side, [2.15, -0.3, -0.15], [3.7, -0.3, 0.6], 0.34, 0.58);
 
     // Prism hump + top plate
     const prism = new THREE.Group();
@@ -146,7 +147,7 @@ export function CameraAssembly() {
     const shoe = mesh(new RoundedBoxGeometry(0.55, 0.09, 0.55, 2, 0.03), metalMat);
     shoe.position.y = 0.48;
     prism.add(shoe);
-    add(prism, [0.25, 1.55, -0.25], [0.25, 3.05, -0.25], 0.42, 0.64);
+    add(prism, [0.25, 1.55, -0.25], [0.25, 3.0, 0.4], 0.42, 0.64);
 
     // Mode dial + shutter button
     const dial = new THREE.Group();
@@ -158,14 +159,13 @@ export function CameraAssembly() {
       tooth.position.set(Math.cos(a) * 0.43, 0, Math.sin(a) * 0.43);
       dial.add(tooth);
     }
-    add(dial, [1.85, 1.32, -0.25], [3.9, 2.7, 0.3], 0.5, 0.7, Math.PI * 2);
+    add(dial, [1.85, 1.32, -0.25], [3.3, 2.5, 0.8], 0.5, 0.7, Math.PI * 2);
 
     const shutterBtn = mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.14, 28), metalMat);
-    add(shutterBtn, [-1.95, 1.28, 0.1], [-3.9, 2.6, 0.5], 0.54, 0.72);
+    add(shutterBtn, [-1.95, 1.28, 0.1], [-3.3, 2.4, 0.9], 0.54, 0.72);
 
     // Glass elements: row below, then into the lens barrel
-    const elementX = [-1.7, -0.85, 0.1, 1.05];
-    elementX.forEach((x, i) => {
+    [0,1,2,3].forEach((i) => {
       const el = mesh(new THREE.SphereGeometry(0.42 - i * 0.045, 40, 24), glassMat);
       el.scale.z = 0.32;
       const rimRing = mesh(new THREE.TorusGeometry(0.42 - i * 0.045, 0.045, 12, 48), darkMetal);
@@ -174,7 +174,7 @@ export function CameraAssembly() {
       add(
         holder,
         [0.25, -0.15, 1.05 + i * 0.34],
-        [x, -2.75, 0.9],
+        [0.25, -0.15, 3.4 + i * 0.85],
         0.58 + i * 0.06,
         0.82 + i * 0.04
       );
@@ -197,14 +197,14 @@ export function CameraAssembly() {
     const redDot = mesh(new THREE.SphereGeometry(0.05, 16, 12), redMat);
     redDot.position.set(0, 1.06, 0.6);
     barrel.add(redDot);
-    add(barrel, [0.25, -0.15, 1.45], [4.5, -0.15, 1.45], 0.72, 0.95);
+    add(barrel, [0.25, -0.15, 1.45], [0.25, -0.15, 5.6], 0.72, 0.95);
 
     // Front element, last piece in
     const frontGlass = new THREE.Group();
     const fg = mesh(new THREE.SphereGeometry(0.8, 48, 28), glassMat);
     fg.scale.z = 0.3;
     frontGlass.add(fg);
-    add(frontGlass, [0.25, -0.15, 2.12], [3.7, -2.45, 2.2], 0.88, 1);
+    add(frontGlass, [0.25, -0.15, 2.12], [0.25, -0.15, 7.4], 0.88, 1);
 
     const resize = () => {
       const w = mount.clientWidth || 1;
@@ -212,7 +212,7 @@ export function CameraAssembly() {
       renderer.setSize(w, h);
       camera.aspect = w / h;
       // Keep the exploded spread in frame on narrow screens
-      camera.position.z = camera.aspect < 1 ? 17 : 13;
+      camera.position.z = camera.aspect < 1 ? 19 : 14.5;
       camera.updateProjectionMatrix();
     };
     resize();
@@ -241,17 +241,25 @@ export function CameraAssembly() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     let running = true;
+    let smooth = 0;
     const render = () => {
       if (!running) return;
-      const t = clamp01(progress / ASSEMBLE_END);
+      // Damped scrub: the assembly lerps toward the scroll target,
+      // the physical feel animejs.com uses.
+      smooth += (progress - smooth) * 0.075;
+      const t = clamp01(smooth / ASSEMBLE_END);
+      const stageNow = Math.min(5, Math.floor(t * 6));
+      setStage((prev) => (prev === stageNow ? prev : stageNow));
       for (const p of parts) {
         const local = easeInOut(clamp01((t - p.start) / (p.end - p.start)));
         p.obj.position.lerpVectors(p.exploded, p.home, local);
         if (p.spin) p.obj.rotation.y = p.spin * (1 - local);
       }
       // Gentle turn as it assembles, square-on when finished
-      group.rotation.y = -0.32 * (1 - t);
-      group.rotation.x = 0.06 * (1 - t);
+      group.rotation.y = -0.55 * (1 - t);
+      group.rotation.x = 0.18 * (1 - t);
+      const sc = 0.82 + 0.18 * t;
+      group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
     };
@@ -274,7 +282,10 @@ export function CameraAssembly() {
       style={{ opacity, pointerEvents: opacity > 0.05 ? "auto" : "none" }}
     >
       <div ref={mountRef} className="absolute inset-0" />
-      <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/45">
+      <span className="absolute bottom-5 left-6 font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/55">
+        {["01 · Sensor board", "02 · Mount ring", "03 · Body shell", "04 · Prism + dials", "05 · Glass elements", "06 · Lens mounted"][stage]}
+      </span>
+      <span className="absolute bottom-5 right-6 whitespace-nowrap font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/45">
         Scroll to assemble
       </span>
     </div>
