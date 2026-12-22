@@ -61,8 +61,25 @@ export function CameraAssembly() {
     fill.position.set(-5, -2, 7);
     scene.add(fill);
 
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x171716, roughness: 0.62, metalness: 0.25 });
-    const gripMat = new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.92, metalness: 0.05 });
+    // Procedural leatherette grain for body/grip
+    const grainCanvas = document.createElement("canvas");
+    grainCanvas.width = grainCanvas.height = 256;
+    const gctx = grainCanvas.getContext("2d")!;
+    gctx.fillStyle = "#808080";
+    gctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 9000; i++) {
+      const v = 90 + Math.random() * 90;
+      gctx.fillStyle = `rgb(${v},${v},${v})`;
+      gctx.beginPath();
+      gctx.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2.2, 0, 7);
+      gctx.fill();
+    }
+    const grain = new THREE.CanvasTexture(grainCanvas);
+    grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
+    grain.repeat.set(6, 4);
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1a1a19, roughness: 0.58, metalness: 0.3, bumpMap: grain, bumpScale: 0.6 });
+    const gripMat = new THREE.MeshStandardMaterial({ color: 0x111110, roughness: 0.95, metalness: 0.05, bumpMap: grain, bumpScale: 1.4 });
     const metalMat = new THREE.MeshStandardMaterial({ color: 0xb9bcbe, roughness: 0.28, metalness: 0.95 });
     const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2b2b2a, roughness: 0.4, metalness: 0.8 });
     const redMat = new THREE.MeshStandardMaterial({ color: 0xe63312, roughness: 0.45, metalness: 0.2 });
@@ -164,7 +181,25 @@ export function CameraAssembly() {
     const shutterBtn = mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.14, 28), metalMat);
     add(shutterBtn, [-1.95, 1.28, 0.1], [-3.3, 2.4, 0.9], 0.54, 0.72);
 
-    // Glass elements: row below, then into the lens barrel
+    // Small real-camera details riding with the body shell
+    const details = new THREE.Group();
+    const afLamp = mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 20),
+      new THREE.MeshStandardMaterial({ color: 0x7a1410, roughness: 0.25, emissive: 0x300604 }));
+    afLamp.rotation.x = Math.PI / 2; afLamp.position.set(1.55, 0.75, 0.32);
+    details.add(afLamp);
+    const release = mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 24), darkMetal);
+    release.rotation.x = Math.PI / 2; release.position.set(1.5, -0.15, 0.3);
+    details.add(release);
+    const topLcd = mesh(new RoundedBoxGeometry(1.15, 0.07, 0.55, 2, 0.03),
+      new THREE.MeshStandardMaterial({ color: 0x0d1f16, roughness: 0.2, emissive: 0x06240f }));
+    topLcd.position.set(1.35, 1.24, -0.25);
+    details.add(topLcd);
+    const frontDial = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.16, 28), darkMetal);
+    frontDial.rotation.z = Math.PI / 2; frontDial.position.set(-1.62, 0.72, 0.42);
+    details.add(frontDial);
+    add(details, [0, -0.25, 0], [0, -0.25, -1.1], 0.22, 0.46);
+
+    // Glass elements along the axis, then into the lens barrel
     [0,1,2,3].forEach((i) => {
       const el = mesh(new THREE.SphereGeometry(0.42 - i * 0.045, 40, 24), glassMat);
       el.scale.z = 0.32;
@@ -194,6 +229,21 @@ export function CameraAssembly() {
     const frontRing = mesh(new THREE.TorusGeometry(0.98, 0.07, 14, 64), darkMetal);
     frontRing.position.z = 0.75;
     barrel.add(frontRing);
+    const engCanvas = document.createElement("canvas");
+    engCanvas.width = 1024; engCanvas.height = 64;
+    const ectx = engCanvas.getContext("2d")!;
+    ectx.fillStyle = "#101010"; ectx.fillRect(0, 0, 1024, 64);
+    ectx.fillStyle = "#e8e8e2"; ectx.font = "600 30px monospace";
+    ectx.fillText("MR SAMWEB3  35mm 1:1.8  Ø82  ", 10, 42);
+    ectx.fillText("MR SAMWEB3  35mm 1:1.8  Ø82  ", 522, 42);
+    const engTex = new THREE.CanvasTexture(engCanvas);
+    const engBand = mesh(
+      new THREE.CylinderGeometry(1.0, 1.0, 0.22, 64, 1, true),
+      new THREE.MeshStandardMaterial({ map: engTex, roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide })
+    );
+    engBand.rotation.x = Math.PI / 2;
+    engBand.position.z = 0.62;
+    barrel.add(engBand);
     const redDot = mesh(new THREE.SphereGeometry(0.05, 16, 12), redMat);
     redDot.position.set(0, 1.06, 0.6);
     barrel.add(redDot);
@@ -227,10 +277,11 @@ export function CameraAssembly() {
       const rect = hero.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       progress = total > 0 ? clamp01(-rect.top / total) : 0;
+      const fadeStart = ASSEMBLE_END + (FADE_END - ASSEMBLE_END) * 0.55;
       setOpacity(
-        progress <= ASSEMBLE_END
+        progress <= fadeStart
           ? 1
-          : Math.max(0, 1 - (progress - ASSEMBLE_END) / (FADE_END - ASSEMBLE_END))
+          : Math.max(0, 1 - (progress - fadeStart) / (FADE_END - fadeStart))
       );
     };
     const onScroll = () => {
@@ -258,7 +309,14 @@ export function CameraAssembly() {
       // Gentle turn as it assembles, square-on when finished
       group.rotation.y = -0.55 * (1 - t);
       group.rotation.x = 0.18 * (1 - t);
-      const sc = 0.82 + 0.18 * t;
+      // After assembly: fly to the hero lens position (right side)
+      // and zoom into the lens, handing off to the real lens photo
+      // with the video container inside it.
+      const fly = easeInOut(clamp01((smooth - ASSEMBLE_END) / (FADE_END - ASSEMBLE_END)));
+      const wide = mount.clientWidth > 900;
+      group.position.x = fly * (wide ? 3.1 : 0);
+      group.position.y = fly * 0.1;
+      const sc = (0.82 + 0.18 * t) * (1 + fly * 1.15);
       group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
