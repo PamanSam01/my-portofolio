@@ -8,14 +8,16 @@ import { animate, stagger, onScroll } from "animejs";
 // - aperture dial rotates with scroll through the Films section
 // - section headings and rows reveal once on enter
 // - footer wordmark rises with scroll
-// Fully disabled for prefers-reduced-motion.
+// Reduced-motion disables the visual choreography, except the shutter
+// click the owner explicitly asked for.
 export function ScrollAnimations() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const animations: { revert?: () => void }[] = [];
     const observers: { revert?: () => void }[] = [];
 
+    if (!reducedMotion) {
     // Hero entrance
     animations.push(
       animate(".anim-hero-title", {
@@ -119,6 +121,8 @@ export function ScrollAnimations() {
       })
     );
 
+    }
+
     // Shutter sound, synthesized (no audio file): two short mechanical
     // clicks, curtain open then close. Browsers only allow audio after
     // a user gesture, so the context is created/resumed on the first
@@ -221,6 +225,7 @@ export function ScrollAnimations() {
         );
       });
 
+    if (!reducedMotion) {
     // Focus pull in About: blur resolves to sharp on enter
     observers.push(
       onScroll({
@@ -253,6 +258,8 @@ export function ScrollAnimations() {
         }),
       })
     );
+
+    }
 
     return () => {
       window.removeEventListener("pointerdown", unlockAudio);
