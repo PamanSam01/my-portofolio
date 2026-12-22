@@ -34,7 +34,7 @@ export function About() {
           02 — {isId ? "Tentang" : "About"}
         </p>
 
-        <p className="font-serif-display mt-12 max-w-4xl text-3xl font-bold leading-[1.12] tracking-[-0.02em] sm:mt-16 sm:text-5xl">
+        <p className="anim-focus font-serif-display mt-12 max-w-4xl text-3xl font-bold leading-[1.12] tracking-[-0.02em] sm:mt-16 sm:text-5xl">
           {isId ? (
             <>
               Dulu saya memperbaiki mesin. Sekarang saya{" "}

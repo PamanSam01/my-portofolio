@@ -64,6 +64,16 @@
   animation: film-still-in 450ms ease-out;
 }
 
+/* Viewfinder focus lock: brackets settle inward when a film is selected */
+@keyframes viewfinder-lock {
+  from { opacity: 0; transform: scale(1.07); }
+  55% { opacity: 1; }
+  to { opacity: 1; transform: scale(1); }
+}
+.viewfinder {
+  animation: viewfinder-lock 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Light theme: invert section surfaces, counter-invert media so stills
    and the logo keep their real colors. Header stays unfiltered so its
    fixed positioning keeps working. */

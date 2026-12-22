@@ -119,6 +119,60 @@ export function ScrollAnimations() {
       })
     );
 
+    // Shutter transition: curtains meet and retract once per section
+    let shutterBusy = false;
+    const fireShutter = () => {
+      if (shutterBusy) return;
+      shutterBusy = true;
+      animations.push(
+        animate(".shutter-curtain-top, .shutter-curtain-bottom", {
+          scaleY: [0, 1, 0],
+          duration: 620,
+          ease: "inOutQuad",
+          onComplete: () => {
+            shutterBusy = false;
+          },
+        }),
+        animate(".shutter-line", {
+          scaleX: [0, 1, 0],
+          opacity: [0, 1, 0],
+          duration: 620,
+          ease: "inOutQuad",
+        })
+      );
+    };
+    document
+      .querySelectorAll("main section:not(#home)")
+      .forEach((el) => {
+        observers.push(
+          onScroll({
+            target: el as HTMLElement,
+            enter: "end-=60 start",
+            repeat: false,
+            onEnter: fireShutter,
+          })
+        );
+      });
+
+    // Focus pull in About: blur resolves to sharp on enter
+    observers.push(
+      onScroll({
+        target: "#about",
+        enter: "end-=120 start",
+        repeat: false,
+        onEnter: () => {
+          animations.push(
+            animate(".anim-focus", {
+              opacity: [0.25, 1],
+              filter: ["blur(12px)", "blur(0px)"],
+              duration: 1300,
+              ease: "outExpo",
+            })
+          );
+        },
+      })
+    );
+
     // Footer wordmark rises with scroll
     animations.push(
       animate(".anim-wordmark", {

@@ -229,6 +229,23 @@ export function AiFilm() {
                   allowFullScreen
                 />
               ) : null}
+              {/* viewfinder: focus brackets lock on when the film changes */}
+              <div
+                key={`vf-${film.id}`}
+                aria-hidden="true"
+                className="viewfinder pointer-events-none absolute inset-3 z-[5] text-white mix-blend-difference"
+              >
+                <span className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-current" />
+                <span className="absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-current" />
+                <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-current" />
+                <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-current" />
+                <span className="absolute left-1/2 top-0 -translate-x-1/2 font-mono-label text-[10px] uppercase tracking-[0.22em]">
+                  35mm · f/1.8
+                </span>
+                <span className="absolute right-0 top-7 font-mono-label text-[10px] uppercase tracking-[0.22em]">
+                  {String(active + 1).padStart(3, "0")}
+                </span>
+              </div>
               <a
                 href={film.url}
                 target="_blank"
@@ -247,6 +264,12 @@ export function AiFilm() {
                 </span>
               ) : null}
             </div>
+            {/* EXIF-style caption: real metadata, mono, under the still */}
+            <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#111110]/55">
+              <span>{film.category[isId ? "id" : "en"]}</span>
+              <span>{film.venue}</span>
+              <span className="text-[#e63312]">{film.status[isId ? "id" : "en"]}</span>
+            </p>
             </div>
           </div>
 
