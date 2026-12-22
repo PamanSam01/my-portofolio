@@ -319,13 +319,27 @@ export function CameraAssembly() {
       // and zoom into the lens, handing off to the real lens photo
       // with the video container inside it.
       const fly = easeInOut(clamp01((smooth - ASSEMBLE_END) / (FADE_END - ASSEMBLE_END)));
-      const wide = mount.clientWidth > 900;
-      // Land the camera BEHIND the hero lens: its own lens aligns
-      // with the hero lens photo and grows to fill it, so the body
-      // ends up hidden behind that lens as the overlay fades.
-      group.position.x = fly * (wide ? mount.clientWidth / (mount.clientWidth >= 1280 ? 212 : 168) : 0);
-      group.position.y = 0;
       const sc = (0.82 + 0.18 * t) * (1 + fly * 0.85);
+      // Land the camera BEHIND the hero lens: measure the hero lens
+      // photo's real screen position and convert to world units, so
+      // the camera lens aligns with it at any viewport size.
+      const lensEl = document.querySelector(".hero-lens-photo");
+      if (lensEl && fly > 0) {
+        const lr = lensEl.getBoundingClientRect();
+        const mr = mount.getBoundingClientRect();
+        const worldPerPx =
+          (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z) /
+          Math.max(1, mr.height);
+        const targetX =
+          (lr.left + lr.width / 2 - (mr.left + mr.width / 2)) * worldPerPx - 0.25 * sc;
+        const targetY =
+          -((lr.top + lr.height / 2 - (mr.top + mr.height / 2)) * worldPerPx) + 0.15 * sc;
+        group.position.x = fly * targetX;
+        group.position.y = fly * targetY;
+      } else {
+        group.position.x = 0;
+        group.position.y = 0;
+      }
       group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
