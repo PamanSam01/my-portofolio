@@ -3,50 +3,52 @@
 import { useEffect, useState } from "react";
 import { LENS_SPRITESHEET } from "@/lib/spritesheet";
 
-// Intro inside the hero container only, spritesheet style: a 4x3 sheet
-// of the camera lens being assembled (mount -> elements -> aperture
-// blades -> body -> front glass -> iris opens), played frame by frame.
-// When the last frame lands, the overlay fades and the hero is
-// revealed with the video container inside the real lens.
-// Once per session; click/tap skips.
+// Scroll-driven intro inside the hero container: the container starts
+// empty except for the camera lens being assembled, spritesheet frame
+// by frame, as the visitor scrolls through the pinned hero. Once the
+// lens is fully assembled (last frame), the overlay fades and the
+// full hero appears: headline, real lens with the video container
+// inside it, proof cards.
 const COLS = 4;
 const ROWS = 3;
 const FRAMES = COLS * ROWS;
-const FRAME_MS = 190;
+// Assembly occupies the first 55% of the pinned hero scroll, then the
+// overlay fades out over the next 15%.
+const ASSEMBLE_END = 0.55;
+const FADE_END = 0.7;
 
 export function LensIntro() {
-  const [gone, setGone] = useState(true);
   const [frame, setFrame] = useState(0);
-  const [leaving, setLeaving] = useState(false);
+  const [opacity, setOpacity] = useState(1);
 
   useEffect(() => {
-    if (sessionStorage.getItem("lens-intro-done")) return;
-    setGone(false);
-    let f = 0;
-    const interval = setInterval(() => {
-      f += 1;
-      if (f >= FRAMES) {
-        clearInterval(interval);
-        setFrame(FRAMES - 1);
-        setTimeout(() => {
-          sessionStorage.setItem("lens-intro-done", "1");
-          setLeaving(true);
-          setTimeout(() => setGone(true), 700);
-        }, 450);
-      } else {
-        setFrame(f);
-      }
-    }, FRAME_MS);
-    return () => clearInterval(interval);
+    let raf = 0;
+    const update = () => {
+      const hero = document.getElementById("home");
+      if (!hero) return;
+      const rect = hero.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      setFrame(Math.min(FRAMES - 1, Math.floor((progress / ASSEMBLE_END) * FRAMES)));
+      setOpacity(
+        progress <= ASSEMBLE_END
+          ? 1
+          : Math.max(0, 1 - (progress - ASSEMBLE_END) / (FADE_END - ASSEMBLE_END))
+      );
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
-
-  if (gone) return null;
-
-  const skip = () => {
-    sessionStorage.setItem("lens-intro-done", "1");
-    setLeaving(true);
-    setTimeout(() => setGone(true), 400);
-  };
 
   const col = frame % COLS;
   const row = Math.floor(frame / COLS);
@@ -54,9 +56,8 @@ export function LensIntro() {
   return (
     <div
       aria-hidden="true"
-      onPointerDown={skip}
-      className="absolute inset-0 z-30 flex items-center justify-center bg-[#0a0a09] transition-opacity duration-700"
-      style={{ opacity: leaving ? 0 : 1 }}
+      className="absolute inset-0 z-30 flex items-center justify-center bg-[#0a0a09]"
+      style={{ opacity, pointerEvents: opacity > 0.05 ? "auto" : "none" }}
     >
       <div
         className="aspect-[3/4] h-full max-h-[30rem]"
@@ -67,8 +68,8 @@ export function LensIntro() {
           backgroundRepeat: "no-repeat",
         }}
       />
-      <span className="absolute bottom-5 right-6 font-mono-label text-[10px] uppercase tracking-[0.22em] text-white/45">
-        Skip
+      <span className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/45">
+        Scroll to assemble
       </span>
     </div>
   );
