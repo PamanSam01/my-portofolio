@@ -319,7 +319,7 @@ export function CameraAssembly() {
       // and zoom into the lens, handing off to the real lens photo
       // with the video container inside it.
       const fly = easeInOut(clamp01((smooth - ASSEMBLE_END) / (FADE_END - ASSEMBLE_END)));
-      const sc = (0.82 + 0.18 * t) * (1 + fly * 0.85);
+      let sc = 0.82 + 0.18 * t;
       // Land the camera BEHIND the hero lens: measure the hero lens
       // photo's real screen position and convert to world units, so
       // the camera lens aligns with it at any viewport size.
@@ -330,6 +330,10 @@ export function CameraAssembly() {
         const worldPerPx =
           (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z) /
           Math.max(1, mr.height);
+        // Scale so the camera lens diameter equals the hero lens
+        // diameter on this device (measured, not guessed).
+        const fitScale = Math.min(2.25, (lr.width * worldPerPx) / (2 * 1.06));
+        sc = sc * (1 - fly) + fitScale * fly;
         const targetX =
           (lr.left + lr.width / 2 - (mr.left + mr.width / 2)) * worldPerPx - 0.25 * sc;
         const targetY =
