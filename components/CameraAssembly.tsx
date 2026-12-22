@@ -327,8 +327,12 @@ export function CameraAssembly() {
       if (lensEl && fly > 0) {
         const lr = lensEl.getBoundingClientRect();
         const mr = mount.getBoundingClientRect();
+        // The camera lens sits closer to the viewer than the body
+        // (local z 2.12), so measure at that depth or perspective
+        // shifts the center point off the hero lens center.
+        const lensDepthZ = camera.position.z - 2.12 * 2.25;
         const worldPerPx =
-          (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z) /
+          (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * lensDepthZ) /
           Math.max(1, mr.height);
         // Scale so the camera lens diameter equals the hero lens
         // diameter on this device (measured, not guessed).
