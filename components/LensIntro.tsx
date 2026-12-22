@@ -9,8 +9,8 @@ import { LENS_SPRITESHEET } from "@/lib/spritesheet";
 // lens is fully assembled (last frame), the overlay fades and the
 // full hero appears: headline, real lens with the video container
 // inside it, proof cards.
-const COLS = 4;
-const ROWS = 3;
+const COLS = 3;
+const ROWS = 4;
 const FRAMES = COLS * ROWS;
 // Assembly occupies the first 55% of the pinned hero scroll, then the
 // overlay fades out over the next 15%.
@@ -60,7 +60,7 @@ export function LensIntro() {
       style={{ opacity, pointerEvents: opacity > 0.05 ? "auto" : "none" }}
     >
       <div
-        className="aspect-[3/4] h-full max-h-[30rem]"
+        className="aspect-[16/9] w-full max-w-[52rem]"
         style={{
           backgroundImage: `url(${LENS_SPRITESHEET})`,
           backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
