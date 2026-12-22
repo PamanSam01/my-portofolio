@@ -75,7 +75,7 @@ export function FloatingNav() {
           <span className="text-base font-semibold tracking-tight">Mr SamWeb3</span>
         </a>
 
-        <nav className="hidden items-center gap-1 rounded-full bg-[#1c1c1a]/90 p-1.5 backdrop-blur md:flex">
+        <nav className="hidden items-center gap-1 rounded-full bg-[#1c1c1a]/90 p-1.5 backdrop-blur lg:flex">
           {links.map((link) => (
             <a
               key={link.id}
@@ -91,7 +91,7 @@ export function FloatingNav() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 rounded-full bg-[#141412]/90 py-1.5 pl-5 pr-1.5 text-white backdrop-blur md:flex">
+        <div className="hidden items-center gap-4 rounded-full bg-[#141412]/90 py-1.5 pl-5 pr-1.5 text-white backdrop-blur lg:flex">
           {themeButton}
           <LanguageToggle />
           <a
@@ -102,7 +102,7 @@ export function FloatingNav() {
           </a>
         </div>
 
-        <div className="flex items-center gap-3 rounded-full bg-[#141412]/90 px-4 py-1.5 text-white backdrop-blur md:hidden">
+        <div className="flex items-center gap-3 rounded-full bg-[#141412]/90 px-4 py-1.5 text-white backdrop-blur lg:hidden">
           {themeButton}
           <LanguageToggle />
           <button
@@ -117,7 +117,7 @@ export function FloatingNav() {
       </div>
 
       {open && (
-        <nav className="mx-4 rounded-3xl bg-[#141412] p-5 md:hidden">
+        <nav className="mx-4 rounded-3xl bg-[#141412] p-5 lg:hidden">
           <div className="flex flex-col gap-1">
             {links.map((link) => (
               <a

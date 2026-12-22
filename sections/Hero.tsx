@@ -38,7 +38,7 @@ export function Hero() {
           <p className="font-mono-label text-[11px] font-medium uppercase tracking-[0.22em]">
             ● {isId ? "Pembuat film AI" : "AI Filmmaker"}
           </p>
-          <p className="font-mono-label text-[11px] font-medium uppercase tracking-[0.22em]">
+          <p className="hidden font-mono-label text-[11px] font-medium uppercase tracking-[0.22em] sm:block">
             Ferdy Afrizal — Indonesia
           </p>
         </div>
@@ -50,7 +50,7 @@ export function Hero() {
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
                 Mr SamWeb3 · @MrSamweb3
               </p>
-              <h1 className="anim-hero-title font-serif-display mt-3 text-[11.5vw] lg:mt-5 font-extrabold leading-[0.95] tracking-[-0.015em] sm:text-7xl lg:text-[5.6rem]">
+              <h1 className="anim-hero-title font-serif-display mt-3 text-[11.5vw] lg:mt-5 font-extrabold leading-[0.95] tracking-[-0.015em] sm:text-6xl lg:text-[4.4rem] xl:text-[5.6rem]">
                 {isId ? (
                   <>
                     Film pendek AI

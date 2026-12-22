@@ -42,7 +42,7 @@ export function CameraAssembly() {
       setOpacity(0);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -262,7 +262,7 @@ export function CameraAssembly() {
       renderer.setSize(w, h);
       camera.aspect = w / h;
       // Keep the exploded spread in frame on narrow screens
-      camera.position.z = camera.aspect < 1 ? 19 : 14.5;
+      camera.position.z = camera.aspect < 0.7 ? 24 : camera.aspect < 1 ? 19 : 14.5;
       camera.updateProjectionMatrix();
     };
     resize();
@@ -296,6 +296,11 @@ export function CameraAssembly() {
     let smooth = 0;
     const render = () => {
       if (!running) return;
+      const heroEl = document.getElementById("home");
+      if (heroEl && heroEl.getBoundingClientRect().bottom < 0) {
+        requestAnimationFrame(render);
+        return;
+      }
       // Damped scrub: the assembly lerps toward the scroll target,
       // the physical feel animejs.com uses.
       smooth += (progress - smooth) * 0.075;
@@ -318,9 +323,9 @@ export function CameraAssembly() {
       // Land the camera BEHIND the hero lens: its own lens aligns
       // with the hero lens photo and grows to fill it, so the body
       // ends up hidden behind that lens as the overlay fades.
-      group.position.x = fly * (wide ? 5.4 : 0);
+      group.position.x = fly * (wide ? mount.clientWidth / (mount.clientWidth >= 1280 ? 212 : 168) : 0);
       group.position.y = 0;
-      const sc = (0.82 + 0.18 * t) * (1 + fly * 0.4);
+      const sc = (0.82 + 0.18 * t) * (1 + fly * 0.85);
       group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
