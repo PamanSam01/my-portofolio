@@ -156,7 +156,15 @@ export function ScrollAnimations() {
     };
 
     const playShutter = () => {
-      if (!audioCtx || audioCtx.state !== "running") return;
+      unlockAudio();
+      if (!audioCtx) return;
+      if (audioCtx.state !== "running") {
+        // Resume is async; play as soon as the browser allows it.
+        void audioCtx.resume().then(() => {
+          if (audioCtx?.state === "running") playShutter();
+        });
+        return;
+      }
       const t = audioCtx.currentTime;
       click(audioCtx, t, 1.0, 2600); // first curtain
       click(audioCtx, t + 0.11, 0.85, 1900); // second curtain
