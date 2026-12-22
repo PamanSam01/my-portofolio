@@ -158,8 +158,10 @@ export function ScrollAnimations() {
     const playShutter = () => {
       if (!audioCtx || audioCtx.state !== "running") return;
       const t = audioCtx.currentTime;
-      click(audioCtx, t, 0.5, 2600); // first curtain
-      click(audioCtx, t + 0.11, 0.38, 1900); // second curtain
+      click(audioCtx, t, 1.0, 2600); // first curtain
+      click(audioCtx, t + 0.11, 0.85, 1900); // second curtain
+      click(audioCtx, t, 0.55, 420); // body thump under the first click
+      click(audioCtx, t + 0.11, 0.4, 340);
     };
 
     // Shutter transition: curtains meet and retract once per section
