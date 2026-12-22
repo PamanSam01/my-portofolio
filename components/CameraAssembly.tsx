@@ -314,9 +314,12 @@ export function CameraAssembly() {
       // with the video container inside it.
       const fly = easeInOut(clamp01((smooth - ASSEMBLE_END) / (FADE_END - ASSEMBLE_END)));
       const wide = mount.clientWidth > 900;
-      group.position.x = fly * (wide ? 3.1 : 0);
-      group.position.y = fly * 0.1;
-      const sc = (0.82 + 0.18 * t) * (1 + fly * 1.15);
+      // Land the camera BEHIND the hero lens: its own lens aligns
+      // with the hero lens photo and grows to fill it, so the body
+      // ends up hidden behind that lens as the overlay fades.
+      group.position.x = fly * (wide ? 2.55 : -0.55);
+      group.position.y = fly * -0.05;
+      const sc = (0.82 + 0.18 * t) * (1 + fly * 1.9);
       group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
