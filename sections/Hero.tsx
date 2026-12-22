@@ -3,6 +3,7 @@
 import { Play, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LENS_IMG } from "@/lib/lens";
+import { LensIntro } from "@/components/LensIntro";
 
 const proofCards = [
   {
@@ -43,6 +44,7 @@ export function Hero() {
         </div>
 
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a09] text-[#f7f7f4] sm:rounded-[2.5rem]">
+          <LensIntro />
           <div className="relative grid gap-5 px-5 pb-6 pt-6 sm:px-12 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pb-12">
             <div className="lg:col-span-7 lg:pr-6">
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">

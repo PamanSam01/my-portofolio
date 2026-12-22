@@ -17,26 +17,29 @@ export function ScrollAnimations() {
     const animations: { revert?: () => void }[] = [];
     const observers: { revert?: () => void }[] = [];
 
+    // Hero entrance waits for the lens assembly intro on first visit
+    const introDelay = sessionStorage.getItem("lens-intro-done") ? 0 : 2900;
     if (!reducedMotion) {
     // Hero entrance
     animations.push(
       animate(".anim-hero-title", {
         opacity: [0, 1],
         y: [70, 0],
+        delay: introDelay,
         duration: 1100,
         ease: "outExpo",
       }),
       animate(".anim-hero-sub", {
         opacity: [0, 1],
         y: [40, 0],
-        delay: 180,
+        delay: introDelay + 180,
         duration: 900,
         ease: "outExpo",
       }),
       animate(".anim-proof > div", {
         opacity: [0, 1],
         y: [36, 0],
-        delay: stagger(110, { start: 520 }),
+        delay: stagger(110, { start: introDelay + 520 }),
         duration: 800,
         ease: "outExpo",
       })
