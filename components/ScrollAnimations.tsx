@@ -192,7 +192,7 @@ export function ScrollAnimations() {
           onScroll({
             target: el as HTMLElement,
             enter: "end-=60 start",
-            repeat: false,
+            repeat: true,
             onEnter: fireShutter,
           })
         );
