@@ -138,25 +138,54 @@ export function ScrollAnimations() {
     window.addEventListener("pointerdown", unlockAudio, { passive: true });
     window.addEventListener("keydown", unlockAudio);
     window.addEventListener("touchstart", unlockAudio, { passive: true });
+    // Mobile browsers (iOS Safari especially) only unlock audio on
+    // touchend/click, not touchstart.
+    window.addEventListener("touchend", unlockAudio, { passive: true });
+    window.addEventListener("click", unlockAudio, { passive: true });
 
-    const click = (ctx: AudioContext, at: number, gainValue: number, freq: number) => {
-      const dur = 0.045;
-      const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.2);
-      }
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = freq;
-      filter.Q.value = 0.9;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(gainValue, at);
-      gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-      source.connect(filter).connect(gain).connect(ctx.destination);
-      source.start(at);
+    // One mechanical curtain strike: a bright noise snap, a low body
+    // thump and a short metallic ring, through a compressor so the
+    // layers glue together like a real camera body.
+    const strike = (ctx: AudioContext, at: number, level: number) => {
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.ratio.value = 8;
+      comp.connect(ctx.destination);
+
+      const noise = (dur: number, type: BiquadFilterType, freq: number, q: number, gainValue: number) => {
+        const buffer = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * dur), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = type;
+        filter.frequency.value = freq;
+        filter.Q.value = q;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(gainValue * level, at);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        source.connect(filter).connect(gain).connect(comp);
+        source.start(at);
+      };
+
+      noise(0.03, "highpass", 1800, 0.7, 0.9); // curtain snap
+      noise(0.09, "bandpass", 520, 1.1, 0.75); // mirror/body slap
+      noise(0.16, "lowpass", 240, 0.6, 0.6); // low thump tail
+
+      // Metallic ring of the mechanism
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(3150, at);
+      osc.frequency.exponentialRampToValueAtTime(2400, at + 0.07);
+      const oscGain = ctx.createGain();
+      oscGain.gain.setValueAtTime(0.12 * level, at);
+      oscGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+      osc.connect(oscGain).connect(comp);
+      osc.start(at);
+      osc.stop(at + 0.1);
     };
 
     const playShutter = () => {
@@ -170,10 +199,8 @@ export function ScrollAnimations() {
         return;
       }
       const t = audioCtx.currentTime;
-      click(audioCtx, t, 1.0, 2600); // first curtain
-      click(audioCtx, t + 0.11, 0.85, 1900); // second curtain
-      click(audioCtx, t, 0.55, 420); // body thump under the first click
-      click(audioCtx, t + 0.11, 0.4, 340);
+      strike(audioCtx, t, 1.0); // first curtain opens
+      strike(audioCtx, t + 0.13, 0.8); // second curtain closes
     };
 
     // Shutter transition: curtains meet and retract once per section
@@ -265,6 +292,8 @@ export function ScrollAnimations() {
       window.removeEventListener("pointerdown", unlockAudio);
       window.removeEventListener("keydown", unlockAudio);
       window.removeEventListener("touchstart", unlockAudio);
+      window.removeEventListener("touchend", unlockAudio);
+      window.removeEventListener("click", unlockAudio);
       observers.forEach((o) => o.revert?.());
       animations.forEach((a) => a.revert?.());
     };
