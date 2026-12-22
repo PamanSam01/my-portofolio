@@ -94,6 +94,7 @@ export function CameraAssembly() {
       clearcoat: 1,
     });
 
+    const lensFadeMats: THREE.Material[] = [];
     const group = new THREE.Group();
     scene.add(group);
     const parts: Part[] = [];
@@ -137,6 +138,7 @@ export function CameraAssembly() {
     throat.position.z = -0.12;
     mountRing.add(throat);
     add(mountRing, [0.25, -0.15, 0.62], [0.25, -0.15, 2.4], 0.1, 0.34);
+    mountRing.traverse((o) => { if (o instanceof THREE.Mesh) { o.material = (o.material as THREE.Material).clone(); lensFadeMats.push(o.material as THREE.Material); } });
 
     // Main body shell
     const body = mesh(new RoundedBoxGeometry(4.5, 2.9, 1.05, 5, 0.32), bodyMat);
@@ -248,6 +250,7 @@ export function CameraAssembly() {
     redDot.position.set(0, 1.06, 0.6);
     barrel.add(redDot);
     add(barrel, [0.25, -0.15, 1.45], [0.25, -0.15, 5.6], 0.72, 0.95);
+    barrel.traverse((o) => { if (o instanceof THREE.Mesh) { o.material = (o.material as THREE.Material).clone(); lensFadeMats.push(o.material as THREE.Material); } });
 
     // Front element, last piece in
     const frontGlass = new THREE.Group();
@@ -255,6 +258,8 @@ export function CameraAssembly() {
     fg.scale.z = 0.3;
     frontGlass.add(fg);
     add(frontGlass, [0.25, -0.15, 2.12], [0.25, -0.15, 7.4], 0.88, 1);
+    frontGlass.traverse((o) => { if (o instanceof THREE.Mesh) { o.material = (o.material as THREE.Material).clone(); lensFadeMats.push(o.material as THREE.Material); } });
+    lensFadeMats.forEach((m) => { m.transparent = true; });
 
     const resize = () => {
       const w = mount.clientWidth || 1;
@@ -349,6 +354,8 @@ export function CameraAssembly() {
         group.position.y = 0;
       }
       group.scale.setScalar(sc);
+      const lensOpacity = 1 - clamp01((fly - 0.55) / 0.45);
+      lensFadeMats.forEach((m) => { m.opacity = lensOpacity; });
       renderer.render(scene, camera);
       requestAnimationFrame(render);
     };
