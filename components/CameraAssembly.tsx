@@ -278,11 +278,12 @@ export function CameraAssembly() {
       const total = rect.height - window.innerHeight;
       progress = total > 0 ? clamp01(-rect.top / total) : 0;
       const fadeStart = ASSEMBLE_END + (FADE_END - ASSEMBLE_END) * 0.55;
-      setOpacity(
+      const bg =
         progress <= fadeStart
           ? 1
-          : Math.max(0, 1 - (progress - fadeStart) / (FADE_END - fadeStart))
-      );
+          : Math.max(0, 1 - (progress - fadeStart) / (FADE_END - fadeStart));
+      setOpacity(bg);
+      document.documentElement.style.setProperty("--hero-reveal", String(1 - bg));
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -317,9 +318,9 @@ export function CameraAssembly() {
       // Land the camera BEHIND the hero lens: its own lens aligns
       // with the hero lens photo and grows to fill it, so the body
       // ends up hidden behind that lens as the overlay fades.
-      group.position.x = fly * (wide ? 3.0 : 0);
+      group.position.x = fly * (wide ? 5.4 : 0);
       group.position.y = 0;
-      const sc = (0.82 + 0.18 * t) * (1 + fly * 0.22);
+      const sc = (0.82 + 0.18 * t) * (1 + fly * 0.4);
       group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
@@ -337,16 +338,22 @@ export function CameraAssembly() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 z-30 bg-[#0a0a09]"
-      style={{ opacity, pointerEvents: opacity > 0.05 ? "auto" : "none" }}
-    >
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5]">
+      <div
+        className="absolute inset-0 bg-[#0a0a09]"
+        style={{ opacity }}
+      />
       <div ref={mountRef} className="absolute inset-0" />
-      <span className="absolute bottom-5 left-6 font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/55">
+      <span
+        className="absolute bottom-5 left-6 font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/55"
+        style={{ opacity }}
+      >
         {["01 · Sensor board", "02 · Mount ring", "03 · Body shell", "04 · Prism + dials", "05 · Glass elements", "06 · Lens mounted"][stage]}
       </span>
-      <span className="absolute bottom-5 right-6 whitespace-nowrap font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/45">
+      <span
+        className="absolute bottom-5 right-6 whitespace-nowrap font-mono-label text-[10px] uppercase tracking-[0.28em] text-white/45"
+        style={{ opacity }}
+      >
         Scroll to assemble
       </span>
     </div>

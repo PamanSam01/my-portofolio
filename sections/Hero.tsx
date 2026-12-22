@@ -45,7 +45,7 @@ export function Hero() {
 
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a09] text-[#f7f7f4] sm:rounded-[2.5rem]">
           <CameraAssembly />
-          <div className="relative grid gap-5 px-5 pb-6 pt-6 sm:px-12 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pb-12">
+          <div style={{ opacity: "var(--hero-reveal, 0)" }} className="relative z-10 grid gap-5 px-5 pb-6 pt-6 sm:px-12 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pb-12">
             <div className="lg:col-span-7 lg:pr-6">
               <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-white/55">
                 Mr SamWeb3 · @MrSamweb3
@@ -118,7 +118,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="anim-proof relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 xl:-mt-20 xl:max-w-3xl">
+          <div style={{ opacity: "var(--hero-reveal, 0)" }} className="anim-proof relative z-10 grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 xl:-mt-20 xl:max-w-3xl">
             {proofCards.map((card) => (
               <div
                 key={card.title ?? card.titleEn}
