@@ -317,9 +317,9 @@ export function CameraAssembly() {
       // Land the camera BEHIND the hero lens: its own lens aligns
       // with the hero lens photo and grows to fill it, so the body
       // ends up hidden behind that lens as the overlay fades.
-      group.position.x = fly * (wide ? 2.55 : -0.55);
-      group.position.y = fly * -0.05;
-      const sc = (0.82 + 0.18 * t) * (1 + fly * 1.9);
+      group.position.x = fly * (wide ? 3.0 : 0);
+      group.position.y = 0;
+      const sc = (0.82 + 0.18 * t) * (1 + fly * 0.22);
       group.scale.setScalar(sc);
       renderer.render(scene, camera);
       requestAnimationFrame(render);
