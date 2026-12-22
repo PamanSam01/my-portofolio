@@ -335,13 +335,13 @@ export function CameraAssembly() {
         // The camera lens sits closer to the viewer than the body
         // (local z 2.12), so measure at that depth or perspective
         // shifts the center point off the hero lens center.
-        const lensDepthZ = camera.position.z - 2.12 * 2.25;
+        const lensDepthZ = camera.position.z - 2.12 * 1.5;
         const worldPerPx =
           (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * lensDepthZ) /
           Math.max(1, mr.height);
         // Scale so the camera lens diameter equals the hero lens
         // diameter on this device (measured, not guessed).
-        const fitScale = Math.min(2.25, (lr.width * worldPerPx) / (2 * 1.06));
+        const fitScale = Math.min(1.5, (lr.width * worldPerPx) / (2 * 1.06));
         sc = sc * (1 - fly) + fitScale * fly;
         const targetX =
           (lr.left + lr.width / 2 - (mr.left + mr.width / 2)) * worldPerPx - 0.25 * sc;
