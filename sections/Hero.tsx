@@ -118,7 +118,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div style={{ opacity: "var(--hero-reveal, 0)" }} className="anim-proof relative z-10 grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 xl:-mt-20 xl:max-w-3xl">
+          <div style={{ opacity: "var(--hero-reveal, 0)" }} className="anim-proof relative z-10 grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 xl:-mt-6 xl:max-w-3xl">
             {proofCards.map((card) => (
               <div
                 key={card.title ?? card.titleEn}
