@@ -38,7 +38,7 @@ export function ApertureProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 text-white mix-blend-difference lg:flex"
+      className="pointer-events-none fixed right-9 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 text-white mix-blend-difference lg:flex"
     >
       <svg viewBox="0 0 40 40" className="h-10 w-10">
         <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.55" />

@@ -168,20 +168,33 @@ export function ScrollAnimations() {
       if (shutterBusy) return;
       shutterBusy = true;
       playShutter();
+      // Drive the curtains manually from one progress value: close to
+      // the middle, then retract. (Three-value keyframes are unreliable
+      // in this anime.js version, which is why the first version was
+      // never seen.)
+      const curtains = document.querySelectorAll<HTMLElement>(
+        ".shutter-curtain-top, .shutter-curtain-bottom"
+      );
+      const line = document.querySelector<HTMLElement>(".shutter-line");
+      const state = { p: 0 };
       animations.push(
-        animate(".shutter-curtain-top, .shutter-curtain-bottom", {
-          scaleY: [0, 1, 0],
-          duration: 620,
+        animate(state, {
+          p: [0, 1],
+          duration: 780,
           ease: "inOutQuad",
+          onUpdate: () => {
+            const close = Math.sin(state.p * Math.PI);
+            curtains.forEach((c) => {
+              c.style.transform = `scaleY(${close})`;
+            });
+            if (line) {
+              line.style.transform = `translateY(-50%) scaleX(${close})`;
+              line.style.opacity = String(close);
+            }
+          },
           onComplete: () => {
             shutterBusy = false;
           },
-        }),
-        animate(".shutter-line", {
-          scaleX: [0, 1, 0],
-          opacity: [0, 1, 0],
-          duration: 620,
-          ease: "inOutQuad",
         })
       );
     };
@@ -208,8 +221,8 @@ export function ScrollAnimations() {
           animations.push(
             animate(".anim-focus", {
               opacity: [0.25, 1],
-              filter: ["blur(12px)", "blur(0px)"],
-              duration: 1300,
+              filter: ["blur(14px)", "blur(0px)"],
+              duration: 1700,
               ease: "outExpo",
             })
           );
