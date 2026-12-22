@@ -119,11 +119,55 @@ export function ScrollAnimations() {
       })
     );
 
+    // Shutter sound, synthesized (no audio file): two short mechanical
+    // clicks, curtain open then close. Browsers only allow audio after
+    // a user gesture, so the context is created/resumed on the first
+    // click, keypress or touch; scrolls before that stay silent.
+    let audioCtx: AudioContext | null = null;
+    const unlockAudio = () => {
+      if (!audioCtx) {
+        const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx?.state === "suspended") void audioCtx.resume();
+    };
+    window.addEventListener("pointerdown", unlockAudio, { passive: true });
+    window.addEventListener("keydown", unlockAudio);
+    window.addEventListener("touchstart", unlockAudio, { passive: true });
+
+    const click = (ctx: AudioContext, at: number, gainValue: number, freq: number) => {
+      const dur = 0.045;
+      const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.2);
+      }
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = freq;
+      filter.Q.value = 0.9;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(gainValue, at);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      source.connect(filter).connect(gain).connect(ctx.destination);
+      source.start(at);
+    };
+
+    const playShutter = () => {
+      if (!audioCtx || audioCtx.state !== "running") return;
+      const t = audioCtx.currentTime;
+      click(audioCtx, t, 0.5, 2600); // first curtain
+      click(audioCtx, t + 0.11, 0.38, 1900); // second curtain
+    };
+
     // Shutter transition: curtains meet and retract once per section
     let shutterBusy = false;
     const fireShutter = () => {
       if (shutterBusy) return;
       shutterBusy = true;
+      playShutter();
       animations.push(
         animate(".shutter-curtain-top, .shutter-curtain-bottom", {
           scaleY: [0, 1, 0],
@@ -188,6 +232,9 @@ export function ScrollAnimations() {
     );
 
     return () => {
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+      window.removeEventListener("touchstart", unlockAudio);
       observers.forEach((o) => o.revert?.());
       animations.forEach((a) => a.revert?.());
     };
