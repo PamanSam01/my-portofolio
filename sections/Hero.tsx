@@ -116,7 +116,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="anim-proof relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 lg:-mt-20 lg:max-w-3xl">
+          <div className="anim-proof relative grid gap-3 px-6 pb-8 sm:grid-cols-3 sm:px-12 sm:pb-12 xl:-mt-20 xl:max-w-3xl">
             {proofCards.map((card) => (
               <div
                 key={card.title ?? card.titleEn}

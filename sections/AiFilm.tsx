@@ -135,9 +135,9 @@ export function AiFilm() {
             : "Characters who stay consistent across shots, and a process breakdown for each main piece. Hover the still to preview, click Watch to open on YouTube. New channel uploads appear here automatically."}
         </p>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-14 grid gap-10 xl:grid-cols-12 xl:gap-8">
           {/* Nova numbered index */}
-          <ol className="film-index-scroll max-h-[19rem] overflow-y-auto overscroll-contain pr-3 lg:col-span-4 lg:max-h-[21.5rem]">
+          <ol className="film-index-scroll max-h-[19rem] overflow-y-auto overscroll-contain pr-3 xl:col-span-4 xl:max-h-[21.5rem]">
             {films.map((f, i) => (
               <li key={f.id} className="border-t border-[#111110]/12 last:border-b">
                 <button
@@ -174,7 +174,7 @@ export function AiFilm() {
           </ol>
 
           {/* stage with aperture dial */}
-          <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center lg:col-span-5">
+          <div className="relative mx-auto aspect-square w-full max-w-[30rem] self-center xl:col-span-5">
             <svg
               aria-hidden="true"
               viewBox="0 0 200 200"
@@ -274,7 +274,7 @@ export function AiFilm() {
           </div>
 
           {/* spec column */}
-          <div className="lg:col-span-3">
+          <div className="xl:col-span-3">
             <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#e63312]">
               {String(active + 1).padStart(3, "0")} — {film.venue}
             </p>
