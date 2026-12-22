@@ -10,7 +10,27 @@ import { NextResponse } from "next/server";
 export const revalidate = 300;
 
 const HANDLE = "Mrsamweb3";
+const CHANNEL_ID = "UC4S5koRbyGiJsXSD_H6ARkQ";
 const FEED_LIMIT = 15;
+
+// Shown when YouTube's RSS feed is unreachable (it intermittently
+// returns 503), so the newest uploads never vanish from the list.
+const FALLBACK: FeedVideo[] = [
+  {
+    videoId: "pJBzf8AfaIE",
+    title: "Dompet Kosong, Tagihan Numpuk, Terus Pulung Turun — PULUNG Versi Film Anime",
+    published: "2026-12-20T14:26:13Z",
+    url: "https://www.youtube.com/watch?v=pJBzf8AfaIE",
+    thumbnail: "https://i.ytimg.com/vi/pJBzf8AfaIE/maxresdefault.jpg",
+  },
+  {
+    videoId: "XSTyAD-i1Vg",
+    title: "1 New Voicemail — From: Milo (Drop your pet's name!) #shorts",
+    published: "",
+    url: "https://www.youtube.com/watch?v=XSTyAD-i1Vg",
+    thumbnail: "https://i.ytimg.com/vi/XSTyAD-i1Vg/maxresdefault.jpg",
+  },
+];
 
 type FeedVideo = {
   videoId: string;
@@ -69,19 +89,15 @@ function parseFeed(xml: string): FeedVideo[] {
 }
 
 export async function GET() {
-  const channelId = await resolveChannelId();
-  if (!channelId) {
-    return NextResponse.json({ videos: [] }, { status: 200 });
-  }
+  const channelId = (await resolveChannelId()) ?? CHANNEL_ID;
   try {
     const res = await fetch(
       `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
       { next: { revalidate: 300 } }
     );
-    if (!res.ok) return NextResponse.json({ videos: [] }, { status: 200 });
-    const videos = parseFeed(await res.text());
+    const videos = res.ok ? parseFeed(await res.text()) : [];
     return NextResponse.json(
-      { videos },
+      { videos: videos.length > 0 ? videos : FALLBACK },
       {
         headers: {
           "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
@@ -89,7 +105,7 @@ export async function GET() {
       }
     );
   } catch {
-    // Feed failure must never break the page; client keeps curated list.
-    return NextResponse.json({ videos: [] }, { status: 200 });
+    // Feed failure must never break the page; newest uploads stay listed.
+    return NextResponse.json({ videos: FALLBACK }, { status: 200 });
   }
 }
